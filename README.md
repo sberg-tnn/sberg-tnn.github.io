@@ -27,10 +27,12 @@ python3 -m http.server 8080
 The Insights cards on the home page come from the Top-Notch Network blog feed
 (`https://top-notchnetwork.com/blog/rss.xml`). `.github/scripts/tnn_blog_feed.py` runs in
 CI and in every deploy (push to `main`, manual run, and a daily 6:17 AM MST schedule), shows the
-newest 3 posts, and copies their cover images into `images/blog/` in the published site. It only
-reads the TNN site and never changes it. If the feed can't be reached, the cards committed between
+newest 3 posts. Card photos are this site's own generic IT stock photos (`images/it-*.jpg`, see
+`images/CREDITS.md`), not TNN's cover art: each post gets one by topic keywords in its title, tags
+and summary (security, AI, patching, cloud, network, leadership), then by a hash of its slug, with
+no repeats among the cards shown. It only reads the TNN site and never changes it. If the feed can't be reached, the cards committed between
 the `TNN-FEED` markers in `index.html` are published as-is. To refresh the committed fallback,
-run `python3 .github/scripts/tnn_blog_feed.py index.html .` and send the result through a PR.
+run `python3 .github/scripts/tnn_blog_feed.py index.html` and send the result through a PR.
 
 ## Rules
 

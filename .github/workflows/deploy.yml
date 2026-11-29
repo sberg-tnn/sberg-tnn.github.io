@@ -34,7 +34,7 @@ jobs:
       - name: Pull latest Top-Notch Network blog posts into Insights
         # Read-only fetch of https://top-notchnetwork.com/blog/rss.xml. Never fails the
         # build: if the feed is unreachable the committed fallback cards stay in place.
-        run: python3 .github/scripts/tnn_blog_feed.py _site/index.html _site
+        run: python3 .github/scripts/tnn_blog_feed.py _site/index.html
 
       - uses: actions/configure-pages@v5
 

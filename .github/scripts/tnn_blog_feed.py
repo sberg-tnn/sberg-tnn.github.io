@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
 """Fill the Insights section with the newest Top-Notch Network blog posts.
 
-Read-only: it fetches the public RSS feed at https://top-notchnetwork.com/blog/rss.xml
-and each post page's og:image. It never writes to the TNN site or repo.
+Read-only: it fetches the public RSS feed at https://top-notchnetwork.com/blog/rss.xml.
+It never writes to the TNN site or repo. Card images are this site's own generic IT stock
+photos (images/it-*.jpg, credited in images/CREDITS.md), not TNN's cover art, so the cards
+match the professional page. Each post gets a photo deterministically: by topic keywords in
+its title, tags and summary, then by a hash of its slug, never repeating a photo among the
+cards shown.
 
 Usage:
-  python3 .github/scripts/tnn_blog_feed.py <html file> <site root>
+  python3 .github/scripts/tnn_blog_feed.py <html file>
 
 Replaces everything between the TNN-FEED:START and TNN-FEED:END markers in the
-HTML file and saves cover images under <site root>/images/blog/. If the feed
+HTML file. If the feed
 cannot be fetched or parsed, the file is left untouched (the committed cards act
 as the fallback) and the script still exits 0, so a TNN outage never blocks a deploy.
 """
 import email.utils
+import hashlib
 import html
 import pathlib
 import re
@@ -34,30 +39,67 @@ def get(url, limit=5_000_000):
         return r.read(limit)
 
 
-def og_image(page_url):
-    try:
-        page = get(page_url).decode("utf-8", "ignore")
-    except Exception as e:  # noqa: BLE001
-        print(f"  page fetch failed ({e}); using placeholder")
-        return None, None
-    def meta(prop):
-        m = re.search(r'<meta[^>]+property="%s"[^>]+content="([^"]*)"' % re.escape(prop), page)
-        return html.unescape(m.group(1)) if m else None
-    img, alt = meta("og:image"), meta("og:image:alt")
-    # The site-wide default social image is not a post cover; treat it as "no image".
-    if img and (not img.startswith(ALLOWED_PREFIX) or "og-default" in img):
-        img = None
-    return img, alt
+# Generic photos in images/ (see images/CREDITS.md): file -> (width, height, alt text).
+PHOTOS = {
+    "it-security.jpg": (1600, 1067, "Close view of a cybersecurity operations interface."),
+    "it-code.jpg": (1600, 1067, "Colorful source code on a display."),
+    "it-operations.jpg": (1600, 1067, "A monitor displaying systems and security-operations data."),
+    "it-datacenter.jpg": (1600, 898, "Aisle of illuminated server racks in a data center."),
+    "it-servers.jpg": (1600, 1067, "A corridor of server racks in a modern data center."),
+    "it-network.jpg": (1600, 1065, "Network cables seated in a server rack."),
+    "it-earth.jpg": (1600, 1065, "Earth at night, evoking global infrastructure and connected systems."),
+    "it-collaboration.jpg": (1600, 1068, "A professional team meeting in a conference room."),
+    "it-hands.jpg": (1600, 1067, "Hands at a laptop keyboard."),
+    "it-workstation.jpg": (1600, 1067, "A dual-monitor workstation in a professional office."),
+}
+
+# Topic -> (keyword regex, photos in preference order). Listed order breaks ties.
+TOPICS = [
+    ("security", r"secur\w*|phish\w*|hack\w*|flaws?|exploit\w*|vulnerab\w*|breach\w*|malware|ransom\w*|threat\w*",
+     ["it-security.jpg", "it-operations.jpg"]),
+    ("ai", r"ai|a\.i\.|artificial intelligence|agents?|agentic|mcp|copilot|llms?|automation",
+     ["it-code.jpg", "it-workstation.jpg"]),
+    ("patching", r"patch\w*|updates?|itsm|operations|maintenance",
+     ["it-operations.jpg", "it-workstation.jpg"]),
+    ("cloud", r"cloud|outages?|microsoft 365|m365|outlook|exchange|backups?|saas|data ?cent(?:er|re)s?|servers?",
+     ["it-datacenter.jpg", "it-servers.jpg"]),
+    ("network", r"network\w*|global|infrastructure|internet|connectivity|utilities",
+     ["it-network.jpg", "it-earth.jpg"]),
+    ("leadership", r"leader\w*|leadership|governance|teams?|trends?|strategy|culture|stewardship",
+     ["it-collaboration.jpg", "it-hands.jpg"]),
+]
 
 
-def card(post, img_src, alt):
+def pick_photo(post, used):
+    """Deterministic photo for a post, skipping photos already used on the page."""
+    def hits(pattern, text):
+        return len(re.findall(r"\b(?:%s)\b" % pattern, text, re.I))
+    tags = " ".join(post["tags"])
+    ranked = []
+    for i, (name, pat, photos) in enumerate(TOPICS):
+        score = 3 * hits(pat, post["title"]) + 2 * hits(pat, tags) + hits(pat, post["summary"])
+        if score:
+            ranked.append((-score, i, photos))
+    ranked.sort()
+    candidates = []
+    # First choice of every matching topic (best topic first), then their second choices.
+    for depth in range(2):
+        candidates += [photos[depth] for _, _, photos in ranked if depth < len(photos)]
+    # Then every photo in an order fixed by the post's slug.
+    candidates += sorted(PHOTOS, key=lambda f: hashlib.sha256((post["slug"] + f).encode()).hexdigest())
+    for f in candidates:
+        if f not in used:
+            used.add(f)
+            return f
+    return candidates[0]
+
+
+def card(post, photo):
     e = lambda s: html.escape(s or "", quote=True)
-    if img_src:
-        media = (f'<div class="media"><img src="{e(img_src)}" width="1200" height="630" '
-                 f'loading="lazy" alt="{e(alt or post["title"])}"></div>')
-    else:
-        media = ('<div class="media post-ph" aria-hidden="true"><span>Top-Notch Network</span></div>')
-    chip = f'<span class="chip">{e(post["tag"])}</span>' if post["tag"] else ""
+    w, h, alt = PHOTOS[photo]
+    media = (f'<div class="media"><img src="images/{photo}" width="{w}" height="{h}" '
+             f'loading="lazy" alt="{e(alt)}"></div>')
+    chip = f'<span class="chip">{e(post["tags"][0])}</span>' if post["tags"] else ""
     return f"""          <article class="post-card">
             <a href="{e(post['link'])}" target="_blank" rel="noopener">
               {media}
@@ -71,8 +113,8 @@ def card(post, img_src, alt):
           </article>"""
 
 
-def main(html_path, site_root):
-    html_path, site_root = pathlib.Path(html_path), pathlib.Path(site_root)
+def main(html_path):
+    html_path = pathlib.Path(html_path)
     try:
         root = ET.fromstring(get(FEED))
         items = []
@@ -89,7 +131,8 @@ def main(html_path, site_root):
                 "title": title, "link": link, "summary": summary, "dt": dt,
                 "iso": dt.strftime("%Y-%m-%d"),
                 "date": f"{dt.strftime('%b')} {dt.day}, {dt.year}",
-                "tag": (it.findtext("category") or "").strip(),
+                "tags": [c.text.strip() for c in it.findall("category") if c.text and c.text.strip()],
+                "slug": re.sub(r"[^a-z0-9-]", "", link.rstrip("/").rsplit("/", 1)[-1].lower()) or "post",
             })
         items.sort(key=lambda p: p["dt"], reverse=True)
         items = items[:COUNT]
@@ -99,24 +142,11 @@ def main(html_path, site_root):
         print(f"TNN feed unavailable ({e}); keeping the committed cards.")
         return 0
 
-    img_dir = site_root / "images" / "blog"
-    img_dir.mkdir(parents=True, exist_ok=True)
-    cards = []
+    cards, used = [], set()
     for p in items:
-        slug = p["link"].rstrip("/").rsplit("/", 1)[-1]
-        slug = re.sub(r"[^a-z0-9-]", "", slug.lower()) or "post"
-        src, alt = og_image(p["link"])
-        local = None
-        if src:
-            ext = ".png" if src.lower().endswith(".png") else ".webp" if src.lower().endswith(".webp") else ".jpg"
-            try:
-                data = get(src)
-                (img_dir / f"{slug}{ext}").write_bytes(data)
-                local = f"images/blog/{slug}{ext}"
-            except Exception as e:  # noqa: BLE001
-                print(f"  image download failed for {slug} ({e}); using placeholder")
-        print(f"- {p['iso']} {p['title']} -> {p['link']} [{'image' if local else 'placeholder'}]")
-        cards.append(card(p, local, alt))
+        photo = pick_photo(p, used)
+        print(f"- {p['iso']} {p['title']} -> {p['link']} [images/{photo}]")
+        cards.append(card(p, photo))
 
     text = html_path.read_text()
     s, t = text.find(START), text.find(END)
@@ -131,4 +161,4 @@ def main(html_path, site_root):
 
 
 if __name__ == "__main__":
-    sys.exit(main(*sys.argv[1:3]))
+    sys.exit(main(sys.argv[1]))

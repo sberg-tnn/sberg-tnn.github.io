@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily rebuild from main so new Top-Notch Network blog posts show up in Insights
+  # without a commit. 13:17 UTC = 6:17 AM MST (Arizona, no DST).
+  schedule:
+    - cron: "17 13 * * *"
 
 permissions:
   contents: read
@@ -26,6 +30,11 @@ jobs:
           rsync -a --exclude='.git*' --exclude='.github/' --exclude='docs/' \
             --exclude='README.md' --exclude='_site/' ./ _site/
           find _site -type f | sort
+
+      - name: Pull latest Top-Notch Network blog posts into Insights
+        # Read-only fetch of https://top-notchnetwork.com/blog/rss.xml. Never fails the
+        # build: if the feed is unreachable the committed fallback cards stay in place.
+        run: python3 .github/scripts/tnn_blog_feed.py _site/index.html _site
 
       - uses: actions/configure-pages@v5
 

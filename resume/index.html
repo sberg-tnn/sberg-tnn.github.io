@@ -109,6 +109,7 @@
 
   .homelink{font-family:var(--head);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:var(--link);text-decoration:none;border:1px solid currentColor;padding:4px 10px;white-space:nowrap}
   .homelink:hover,.homelink:focus-visible{background:rgba(var(--a-rgb),.12)}
+  .hudlinks{display:flex;gap:10px;flex-wrap:wrap}
   footer a{color:var(--link)}
   footer{text-align:center;font-size:.72rem;color:var(--dim);letter-spacing:.2em;text-transform:uppercase;padding:10px 0 22px}
   ::selection{background:var(--a);color:var(--on-a)}
@@ -160,7 +161,7 @@
 <a class="skip" href="#cmd">Skip to terminal input</a>
 <header class="hud">
   <div class="brand glitch" data-text="SETH BERG//RESUME">SETH BERG<span>//</span>RESUME</div>
-  <a class="homelink" href="/">&lt; Home</a>
+  <div class="hudlinks"><a class="homelink" href="/">&lt; Home</a> <a class="homelink" href="/resume/Seth-Berg-Resume.pdf" download="Seth-Berg-Resume.pdf" type="application/pdf">Download résumé (PDF)</a></div>
   <div class="stat" aria-hidden="true">
     <span>NODE <b id="node">7F-2A</b></span><span>UPLINK <b>SECURE</b></span><span>TIME <b id="clock">--:--:--</b></span><span class="live">LIVE</span>
   </div>
@@ -490,6 +491,7 @@ const commands = {
       `Phone: <span style="color:var(--link)">${esc(RESUME.phone)}</span>\nEmail: <a href="mailto:${esc(RESUME.contact.email)}">${esc(RESUME.contact.email)}</a>\nLinkedIn: ${link(RESUME.contact.linkedin)}\n` },
   "/home": { d: "Return to main resume", f: null },
   "/site": { d: "Go to the home page", f: null },
+  "/download": { d: "Download the resume (PDF)", f: null },
   "/clear": { d: "Clear the terminal screen", f: null },
   "/whoami": { d: "Name and title", f: sec.whoami },
   "/summary": { d: "Professional summary", f: sec.summary },
@@ -522,6 +524,7 @@ function run(raw){
   const key = input.startsWith("/") ? input : "/" + input; // accept with or without slash
   if (key === "/clear"){ term.innerHTML = '<span class="sys">&gt; SYSTEM CLEARED. TYPE /HOME TO RESTORE.</span>\n'; }
   else if (key === "/home"){ term.innerHTML = ""; write(boot()); }
+  else if (key === "/download"){ write(`<span class="sys">&gt; DOWNLOADING RESUME (PDF)... <a href="/resume/Seth-Berg-Resume.pdf" download="Seth-Berg-Resume.pdf">Seth-Berg-Resume.pdf</a></span>\n`); const a = document.createElement("a"); a.href = "/resume/Seth-Berg-Resume.pdf"; a.download = "Seth-Berg-Resume.pdf"; document.body.appendChild(a); a.click(); a.remove(); }
   else if (key === "/site"){ write(`<span class="sys">&gt; OPENING HOME PAGE...</span>\n`); location.href = "/"; }
   else if (commands[key] && commands[key].f){ write(commands[key].f()); }
   else write(`<span class="err">\nERROR: Unknown command '${esc(input)}'. Type /help for valid commands.</span>\n`);
@@ -536,7 +539,7 @@ function skip(){ booting = false; }
 term.addEventListener("click", () => { skip(); cmd.focus(); });
 
 const chips = $("chips");
-["/help","/whoami","/skills","/experience","/certs","/ref","/contact","/clear","/home"].forEach(c => {
+["/help","/whoami","/skills","/experience","/certs","/ref","/contact","/download","/clear","/home"].forEach(c => {
   const b = document.createElement("button"); b.type = "button"; b.textContent = c;
   b.addEventListener("click", () => { skip(); run(c); cmd.focus(); }); chips.appendChild(b);
 });

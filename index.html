@@ -527,6 +527,21 @@
       .about-portrait { width: 6.25rem; height: 6.25rem; }
       .industries-list { flex-direction: column; align-items: center; gap: 0.45rem; }
     }
+    /* Insights: TNN blog feed cards (static, no hover or scroll animation) */
+    .post-card { background: var(--white); border: 1px solid var(--line); display: flex; }
+    .post-card > a { display: flex; flex-direction: column; width: 100%; color: inherit; text-decoration: none; }
+    .post-card > a:focus-visible { outline: 3px solid var(--copper); outline-offset: 2px; }
+    .post-card .media { aspect-ratio: 1200/630; overflow: hidden; background: var(--navy-deep); border-bottom: 3px solid var(--copper); }
+    .post-card .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .post-card .body { padding: 1.2rem 1.2rem 1.35rem; flex: 1; display: flex; flex-direction: column; }
+    .post-card .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0 0 0.6rem; font-size: 0.86rem; color: var(--muted); }
+    .post-card .post-meta .chip { margin: 0; }
+    .post-card h3 { font-family: var(--font-serif); font-size: 1.26rem; font-weight: 550; letter-spacing: -0.02em; margin: 0 0 0.4rem; line-height: 1.25; color: var(--ink); }
+    .post-card .body > p:not(.post-meta) { margin: 0 0 1rem; color: var(--ink-soft); font-size: 1.02rem; }
+    .post-card .post-more { margin-top: auto; font-weight: 650; font-size: 0.95rem; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .post-card > a:hover h3 { color: var(--navy); }
+    .post-all { margin: 1.6rem 0 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   </style>
 </head>
 <body>
@@ -854,34 +869,46 @@
           <p class="kicker">Insights</p>
           <hr class="rule">
           <h2>Writing &amp; notes</h2>
-          <p>A future home for short essays on infrastructure, security, and leading technical teams. The titles below are examples only—not published pieces.</p>
+          <p>Recent writing from Top-Notch Network on infrastructure, security, AI, and leadership.</p>
         </div>
-        <div class="cards-3">
-          <article class="img-card">
-            <div class="media"><img src="images/it-servers.jpg" width="1600" height="1067" alt="Data-center corridor used as a stand-in image for a future essay."></div>
-            <div class="body">
-              <span class="chip">Example title</span>
-              <h3>Governance for a distributed estate</h3>
-              <p>What architectural standards, vendor strategy, and executive reporting look like when the network spans more than a thousand sites.</p>
-            </div>
+        <div class="cards-3 post-grid">
+          <!-- TNN-FEED:START  Cards between these markers are regenerated from https://top-notchnetwork.com/blog/rss.xml on every deploy (.github/scripts/tnn_blog_feed.py). The committed cards are the fallback if the feed can't be reached. -->
+          <article class="post-card">
+            <a href="https://top-notchnetwork.com/blog/global-security-events-nov-2026/" target="_blank" rel="noopener">
+              <div class="media"><img src="images/blog-pool/sec-analyst-dark.jpg" width="1200" height="800" loading="lazy" alt="An analyst reviewing data on multiple monitors in a dark room."></div>
+              <div class="body">
+                <p class="post-meta"><span class="chip">Security</span><time datetime="2026-11-29">Nov 29, 2026</time></p>
+                <h3>Exploited Flaws and War-Linked Hacks: What Leaders Need to Know</h3>
+                <p>A busy stretch for security: an SAP flaw confirmed as exploited, newer attacks on Drupal and WordPress sites, and known or suspected war-linked hacking aimed at ships, supermarkets, and…</p>
+                <span class="post-more">Read on top-notchnetwork.com<span class="sr-only"> (opens in a new tab)</span></span>
+              </div>
+            </a>
           </article>
-          <article class="img-card">
-            <div class="media"><img src="images/it-code.jpg" width="1600" height="1067" alt="Colorful source code on a display, used as a stand-in image for a future essay."></div>
-            <div class="body">
-              <span class="chip">Example title</span>
-              <h3>CNAPP in practice for public-safety workloads</h3>
-              <p>A practical look at strengthening cloud security posture when the software itself is mission-critical.</p>
-            </div>
+          <article class="post-card">
+            <a href="https://top-notchnetwork.com/blog/black-friday-phishing-ai-nov-2026/" target="_blank" rel="noopener">
+              <div class="media"><img src="images/blog-pool/ops-server-room-tech.jpg" width="1200" height="801" loading="lazy" alt="An IT professional working at a terminal in a server room."></div>
+              <div class="body">
+                <p class="post-meta"><span class="chip">Security</span><time datetime="2026-11-26">Nov 26, 2026</time></p>
+                <h3>Deals, Decoys, and AI: Staying Safe Through the Black Friday Phishing Surge</h3>
+                <p>Black Friday phishing has climbed sharply this month, and AI is making fake shops, reviews, and messages harder to spot. Here&#x27;s what the latest research shows and calm, practical steps…</p>
+                <span class="post-more">Read on top-notchnetwork.com<span class="sr-only"> (opens in a new tab)</span></span>
+              </div>
+            </a>
           </article>
-          <article class="img-card">
-            <div class="media"><img src="images/it-hands.jpg" width="1600" height="1067" alt="Hands at a laptop keyboard, used as a stand-in image for a future essay."></div>
-            <div class="body">
-              <span class="chip">Example title</span>
-              <h3>Coaching engineers while still doing the work</h3>
-              <p>How to recruit, train, and appraise a technical team without losing the craft that earned you the right to lead them.</p>
-            </div>
+          <article class="post-card">
+            <a href="https://top-notchnetwork.com/blog/ai-patch-flood/" target="_blank" rel="noopener">
+              <div class="media"><img src="images/blog-pool/sec-laptop-lock.jpg" width="1200" height="676" loading="lazy" alt="A laptop showing a security lock icon on a meeting table."></div>
+              <div class="body">
+                <p class="post-meta"><span class="chip">Security</span><time datetime="2026-11-20">Nov 20, 2026</time></p>
+                <h3>The Patch Flood: AI Is Finding Flaws Faster. Here&#x27;s How to Keep Up</h3>
+                <p>AI is helping researchers find software flaws at a pace never seen before, and monthly security updates have grown roughly tenfold this year. Here&#x27;s what changed, why it matters, and a…</p>
+                <span class="post-more">Read on top-notchnetwork.com<span class="sr-only"> (opens in a new tab)</span></span>
+              </div>
+            </a>
           </article>
+          <!-- TNN-FEED:END -->
         </div>
+        <p class="post-all"><a class="btn btn-ghost" href="https://top-notchnetwork.com/blog/" target="_blank" rel="noopener">View all posts<span class="sr-only"> on top-notchnetwork.com (opens in a new tab)</span></a></p>
       </div>
     </section>
 

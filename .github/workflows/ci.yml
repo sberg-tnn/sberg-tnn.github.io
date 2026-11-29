@@ -28,6 +28,11 @@ jobs:
             --exclude='README.md' --exclude='_site/' ./ _site/
           find _site -type f | sort
 
+      - name: Pull latest Top-Notch Network blog posts (same as deploy; checks below cover them)
+        # Read-only fetch of https://top-notchnetwork.com/blog/rss.xml. Never fails the
+        # build: if the feed is unreachable the committed fallback cards stay in place.
+        run: python3 .github/scripts/tnn_blog_feed.py _site/index.html
+
       - name: Content and safety checks
         run: |
           python3 - <<'PY'

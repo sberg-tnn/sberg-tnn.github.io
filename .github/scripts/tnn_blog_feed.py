@@ -122,13 +122,13 @@ def card(post, photo):
              f'loading="lazy" alt="{e(alt)}"></div>')
     chip = f'<span class="chip">{e(post["tags"][0])}</span>' if post["tags"] else ""
     return f"""          <article class="post-card">
-            <a href="{e(post['link'])}" target="_blank" rel="noopener">
+            <a href="{e(post['link'])}" target="_blank" rel="noopener" aria-label="{e('Read “' + post['title'] + '” at the Top-Notch Network (opens in a new tab)')}">
               {media}
               <div class="body">
                 <p class="post-meta">{chip}<time datetime="{post['iso']}">{e(post['date'])}</time></p>
                 <h3>{e(post['title'])}</h3>
                 <p>{e(post['summary'])}</p>
-                <span class="post-more">Read on top-notchnetwork.com<span class="sr-only"> (opens in a new tab)</span></span>
+                <span class="post-more">Read at the Top-Notch Network<span class="arr" aria-hidden="true"> →</span></span>
               </div>
             </a>
           </article>"""

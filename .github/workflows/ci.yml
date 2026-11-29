@@ -75,6 +75,35 @@ jobs:
           print("Content and safety checks passed.")
           PY
 
+      - name: PDF phone-number check
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+          python3 - <<'PY'
+          import pathlib, re, subprocess, sys
+          root = pathlib.Path("_site")
+          # Same pattern as the HTML check, plus an unseparated 10-digit form.
+          phone = re.compile(r"(?<![\d.])\(?\d{3}\)?[-. ]?\d{3}[-. ]?\d{4}(?!\d)")
+          errors = []
+          pdfs = sorted(root.rglob("*.pdf")) + sorted(root.rglob("*.PDF"))
+          for f in pdfs:
+              rel = f.relative_to(root)
+              for mode in ([], ["-layout"], ["-raw"]):
+                  r = subprocess.run(["pdftotext", *mode, str(f), "-"], capture_output=True, text=True)
+                  if r.returncode != 0:
+                      errors.append(f"{rel}: pdftotext failed ({r.returncode}): {r.stderr.strip()}")
+                      break
+                  m = phone.search(r.stdout)
+                  if m:
+                      errors.append(f"{rel}: looks like a phone number in the PDF text: {m.group(0)}")
+                      break
+              print(f"checked {rel}")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"PDF phone-number check passed ({len(pdfs)} PDF(s)).")
+          PY
+
       - name: Check links (offline, internal only)
         uses: lycheeverse/lychee-action@v2
         with:

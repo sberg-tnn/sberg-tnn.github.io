@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seth Berg — Technology Leader &amp; CEO, Top-Notch Network</title>
+  <meta name="description" content="Seth Berg is a technology leader and CEO of Top-Notch Network with over 20 years of progressive IT leadership. Enterprise networking, cloud infrastructure, security, and team development.">
+  <meta name="author" content="Seth Berg">
+  <link rel="canonical" href="https://seth-berg.top-notchnetwork.com/">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Seth Berg — Technology Leader &amp; CEO, Top-Notch Network">
+  <meta property="og:description" content="Over 20 years of progressive technology leadership. Enterprise networking, cloud infrastructure, security, and team development. CEO of Top-Notch Network.">
+  <meta property="og:url" content="https://seth-berg.top-notchnetwork.com/">
+  <meta property="og:site_name" content="Seth Berg">
+  <meta property="og:image" content="https://seth-berg.top-notchnetwork.com/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portrait of Seth Berg, technology leader and CEO of Top-Notch Network.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Seth Berg — Technology Leader &amp; CEO, Top-Notch Network">
+  <meta name="twitter:description" content="Over 20 years of progressive technology leadership. Enterprise networking, cloud infrastructure, security, and team development.">
+  <meta name="twitter:image" content="https://seth-berg.top-notchnetwork.com/images/og.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&amp;family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Seth Berg",
+    "url": "https://seth-berg.top-notchnetwork.com/",
+    "image": "https://seth-berg.top-notchnetwork.com/images/seth-portrait.jpg",
+    "jobTitle": "CEO",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Top-Notch Network LLC",
+      "url": "https://top-notchnetwork.com",
+      "slogan": "Elevating those who elevate the world."
+    },
+    "description": "Technology leader and CEO of Top-Notch Network with over 20 years of progressive leadership and technology experience.",
+    "email": "mailto:seth.m.berg@gmail.com",
+    "sameAs": ["https://www.linkedin.com/in/sethberg"]
+  }
+  </script>
+  <style>
+    :root {
+      --paper: #F4F1EB;
+      --paper-2: #EBE6DC;
+      --white: #FFFcf8;
+      --ink: #121820;
+      --ink-soft: #3D4652;
+      --muted: #4A545E;
+      --line: #D9D3C8;
+      --navy: #1B3654;
+      --navy-deep: #102033;
+      --accent: #8C4A1F;
+      --accent-hover: #6F3A18;
+      --copper: #C4935A;
+      --copper-soft: #E8D5C0;
+      --on-navy-muted: #D6C4B0;
+      --header-h: 4.25rem;
+      --max: 72rem;
+      --portrait-w: 440px;
+      --shadow: 0 1px 2px rgba(18,24,32,.05), 0 16px 40px rgba(18,24,32,.08);
+      --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --font-sans: "Source Sans 3", "Source Sans Pro", "Segoe UI", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 0.75rem); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 1.125rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body.nav-open { overflow: hidden; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .skip {
+      position: absolute; left: 0.75rem; top: -3.5rem;
+      background: var(--navy-deep); color: var(--paper);
+      padding: 0.5rem 0.85rem; z-index: 100; border-radius: 2px;
+    }
+    .skip:focus { top: 0.75rem; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      height: var(--header-h);
+      background: rgba(244,241,235,.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: var(--max); margin: 0 auto; padding: 0 1.5rem;
+      height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .logo { display: flex; align-items: center; gap: 0.7rem; color: var(--ink); text-decoration: none; flex-shrink: 0; }
+    .logo:hover { color: var(--ink); }
+    .monogram {
+      width: 2.15rem; height: 2.15rem; background: var(--navy-deep); color: var(--paper);
+      font-family: var(--font-serif); font-weight: 600; font-size: 0.85rem;
+      display: grid; place-items: center; border-radius: 6px;
+    }
+    .logo-name { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
+    .nav-wrap { display: flex; align-items: center; gap: 1.25rem; }
+    .nav { display: flex; align-items: center; gap: 0.1rem 0.2rem; }
+    .nav a {
+      color: var(--ink-soft); text-decoration: none; font-size: 0.95rem; font-weight: 500;
+      padding: 0.35rem 0.7rem; border-radius: 2px; position: relative;
+    }
+    .nav a:hover { color: var(--ink); }
+    .nav a[aria-current="page"] {
+      color: var(--ink);
+    }
+    .nav a[aria-current="page"]::after {
+      content: ""; position: absolute; left: 0.7rem; right: 0.7rem; bottom: 0.15rem;
+      height: 2px; background: var(--accent); border-radius: 1px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      padding: 0.7rem 1.2rem; border-radius: 3px; font-family: inherit;
+      font-size: 0.95rem; font-weight: 600; letter-spacing: 0.01em;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer; line-height: 1.2;
+      transition: background .15s ease, color .15s ease, border-color .15s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .btn-primary { background: var(--navy-deep); color: var(--paper); border-color: var(--navy-deep); }
+    .btn-primary:hover { background: var(--navy); color: var(--paper); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-ghost:hover { border-color: var(--ink); background: var(--white); color: var(--ink); }
+    .btn-on-dark { background: var(--paper); color: var(--navy-deep); border-color: var(--paper); }
+    .btn-on-dark:hover { background: var(--white); color: var(--navy-deep); }
+    .btn-on-dark-ghost { background: transparent; color: var(--paper); border-color: rgba(244,241,235,.45); }
+    .btn-on-dark-ghost:hover { border-color: var(--paper); color: var(--paper); }
+    .nav-toggle {
+      display: none; width: 2.5rem; height: 2.5rem; border: 1px solid var(--line);
+      background: transparent; border-radius: 3px; padding: 0; cursor: pointer;
+      align-items: center; justify-content: center; position: relative; z-index: 2;
+    }
+    .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
+      display: block; width: 1.1rem; height: 1.5px; background: var(--ink); position: relative;
+      transition: transform .2s ease, top .2s ease, background .2s ease;
+    }
+    .nav-toggle span::before, .nav-toggle span::after { content: ""; position: absolute; left: 0; }
+    .nav-toggle span::before { top: -5px; }
+    .nav-toggle span::after { top: 5px; }
+    .nav-toggle[aria-expanded="true"] span { background: transparent; }
+    .nav-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
+    .nav-backdrop {
+      display: none; position: fixed; inset: var(--header-h) 0 0 0;
+      background: rgba(16,32,51,.35); z-index: 40;
+    }
+    body.nav-open .nav-backdrop { display: block; }
+    @media (max-width: 960px) {
+      .nav-toggle { display: inline-flex; }
+      .nav-wrap {
+        position: absolute; top: var(--header-h); left: 0; right: 0; z-index: 45;
+        display: none; flex-direction: column; align-items: stretch; gap: 0;
+        background: var(--paper); border-bottom: 1px solid var(--line);
+        padding: 0.75rem 1.5rem 1.25rem; box-shadow: var(--shadow);
+      }
+      body.nav-open .nav-wrap { display: flex; }
+      .nav { flex-direction: column; align-items: flex-start; gap: 0.1rem; }
+      .nav a { display: block; padding: 0.65rem 0; font-size: 1.08rem; width: 100%; }
+      .nav a[aria-current="page"]::after { left: 0; right: auto; width: 1.25rem; bottom: 0.55rem; }
+      .header-cta { width: 100%; margin-top: 0.6rem; }
+    }
+
+    /* Shared */
+    .kicker {
+      display: inline-block; font-size: 0.76rem; font-weight: 650;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.75rem;
+    }
+    .rule { width: 2.5rem; height: 2px; background: var(--accent); border: 0; margin: 0 0 1.05rem; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 5rem 0; }
+    .section-head { max-width: 40rem; margin-bottom: 2.25rem; }
+    .section-head h2, .cta-copy h2 {
+      font-family: var(--font-serif); font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+      font-weight: 500; letter-spacing: -0.025em; line-height: 1.18; margin: 0 0 0.7rem;
+    }
+    .section-head p { margin: 0; color: var(--ink-soft); }
+    .reveal { opacity: 0; transform: translateY(16px); }
+    .reveal.on { opacity: 1; transform: none; transition: opacity .65s ease, transform .65s ease; }
+
+    /* Hero */
+    .hero {
+      background: var(--navy-deep);
+      color: var(--paper);
+      padding: 4.25rem 0 4.5rem;
+      min-height: calc(100svh - var(--header-h));
+      display: flex; align-items: center;
+    }
+    .hero-inner {
+      max-width: var(--max); margin: 0 auto; padding: 0 1.5rem;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4rem 5rem; align-items: center; width: 100%;
+    }
+    .hero .kicker { color: var(--copper-soft); }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.75rem, 5.6vw, 4.5rem);
+      font-weight: 500; letter-spacing: -0.03em; line-height: 1.02;
+      margin: 0 0 0.55rem; color: var(--paper);
+    }
+    .hero-role {
+      font-family: var(--font-serif); font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 500; color: var(--paper); margin: 0 0 1.25rem; letter-spacing: -0.015em;
+    }
+    .hero-role .dot { color: rgba(244,241,235,.4); padding: 0 0.5rem; }
+    .hero .lede {
+      font-size: 1.16rem; color: var(--on-navy-muted);
+      margin: 0 0 1.85rem; max-width: 34rem; line-height: 1.65;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .portrait-stage {
+      position: relative;
+      width: var(--portrait-w);
+      flex: 0 0 var(--portrait-w);
+    }
+    .portrait-backdrop {
+      position: absolute;
+      inset: 1.15rem -1.15rem -1.15rem 1.15rem;
+      border-radius: 999px 999px 2rem 2rem;
+      background: linear-gradient(165deg, rgba(196,147,90,.38), rgba(27,54,84,.55) 55%, rgba(140,74,31,.22));
+      box-shadow: 0 0 0 1px rgba(232,213,192,.22);
+      pointer-events: none;
+    }
+    .portrait-frame {
+      position: relative;
+      margin: 0;
+      border-radius: 999px 999px 1.35rem 1.35rem;
+      overflow: hidden;
+      border: 3px solid var(--copper);
+      box-shadow: 0 22px 48px rgba(0,0,0,.38), 0 0 0 1px rgba(16,32,51,.4);
+      background: #0b1826;
+    }
+    .portrait-frame img {
+      width: var(--portrait-w);
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Stats */
+    .stats { background: var(--white); border-bottom: 1px solid var(--line); padding: 0 0 1.15rem; }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      max-width: var(--max); margin: 0 auto;
+    }
+    .stat { padding: 1.85rem 1.35rem 1.35rem; border-right: 1px solid var(--line); }
+    .stat:last-child { border-right: 0; }
+    .stat b {
+      display: block; font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.2vw, 2.7rem); font-weight: 500;
+      letter-spacing: -0.03em; line-height: 1; color: var(--navy-deep);
+      margin-bottom: 0.45rem;
+    }
+    .stat-label { color: var(--ink-soft); font-size: 0.98rem; display: block; line-height: 1.35; font-weight: 600; text-wrap: balance; }
+    .stat-sub { color: var(--muted); font-size: 0.84rem; display: block; line-height: 1.4; margin-top: 0.3rem; font-weight: 400; text-wrap: balance; }
+    .stats-note {
+      max-width: var(--max); margin: 0.35rem auto 0; padding: 0.35rem 1.5rem 0.2rem;
+      color: var(--muted); font-size: 0.8rem; line-height: 1.4; text-align: center;
+    }
+
+    /* Industries */
+    .industries { padding: 1.85rem 1.5rem 2.05rem; border-bottom: 1px solid var(--line); background: var(--paper-2); }
+    .industries-label {
+      text-align: center; font-size: 0.75rem; font-weight: 650;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+      margin: 0 0 0.85rem;
+    }
+    .industries-list {
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+      gap: 0.4rem 0; list-style: none; margin: 0 auto; padding: 0;
+      max-width: var(--max);
+    }
+    .industries-list li {
+      font-family: var(--font-serif); font-weight: 500;
+      font-size: clamp(1.02rem, 1.7vw, 1.28rem);
+      letter-spacing: -0.01em; color: var(--navy);
+      line-height: 1.35;
+    }
+    .industries-list li:not(:last-child)::after {
+      content: "·";
+      margin: 0 0.8rem;
+      color: var(--copper);
+      font-weight: 600;
+    }
+
+    /* About */
+    #about { background: var(--white); border-bottom: 1px solid var(--line); }
+    .about-grid {
+      display: grid; grid-template-columns: 0.95fr 1.05fr;
+      gap: 3.25rem 3.75rem; align-items: center;
+    }
+    .about-visual { position: relative; }
+    .about-visual .about-main {
+      margin: 0; overflow: hidden; border-radius: 4px;
+      box-shadow: var(--shadow);
+    }
+    .about-visual .about-main img {
+      width: 100%; height: 26rem; object-fit: cover; object-position: center;
+    }
+    .about-portrait {
+      position: absolute; right: -0.65rem; bottom: -1.1rem;
+      width: 7.25rem; height: 7.25rem; border-radius: 50%;
+      object-fit: cover; object-position: center 20%;
+      border: 3px solid var(--white);
+      box-shadow: 0 8px 24px rgba(18,24,32,.22);
+      background: var(--navy-deep);
+    }
+    .about-copy p { color: var(--ink-soft); margin: 0 0 1.05rem; }
+    .about-copy p:last-of-type { margin-bottom: 0; }
+    blockquote.philosophy {
+      margin: 1.35rem 0 0; padding: 0 0 0 1.25rem; border-left: 2px solid var(--accent);
+    }
+    blockquote.philosophy p {
+      font-family: var(--font-serif); font-size: 1.32rem; color: var(--ink);
+      margin: 0 0 0.45rem; line-height: 1.4;
+    }
+    blockquote.philosophy cite {
+      font-style: normal; font-size: 0.82rem; font-weight: 650;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    }
+
+    /* Cards */
+    .cards-6, .cards-3 { display: grid; gap: 1.15rem; }
+    .cards-6 { grid-template-columns: repeat(3, 1fr); }
+    .cards-3 { grid-template-columns: repeat(3, 1fr); }
+    .img-card {
+      background: var(--white); border: 1px solid var(--line);
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .img-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    @media (prefers-reduced-motion: reduce) {
+      .img-card:hover { transform: none; }
+    }
+    .img-card .media { position: relative; aspect-ratio: 16/10; overflow: hidden; background: var(--navy-deep); }
+    .img-card .media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .img-card:hover .media img { transform: scale(1.04); }
+    .img-card .body { padding: 1.2rem 1.2rem 1.35rem; flex: 1; display: flex; flex-direction: column; }
+    .img-card h3 {
+      font-family: var(--font-serif); font-size: 1.26rem; font-weight: 550;
+      letter-spacing: -0.02em; margin: 0 0 0.4rem; line-height: 1.25;
+    }
+    .img-card p { margin: 0; color: var(--ink-soft); font-size: 1.02rem; }
+    .chip {
+      display: inline-block; align-self: flex-start;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--accent);
+      background: var(--paper-2); padding: 0.22rem 0.5rem; margin-bottom: 0.6rem;
+    }
+
+    /* Timeline */
+    #experience { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .timeline { list-style: none; margin: 0; padding: 0; }
+    .timeline li {
+      display: grid; grid-template-columns: 14.5rem 1fr;
+      gap: 1.35rem 2.5rem; padding: 1.55rem 0; border-top: 1px solid var(--line);
+    }
+    .timeline li:last-of-type { border-bottom: 1px solid var(--line); }
+    .t-meta { color: var(--muted); font-size: 0.98rem; }
+    .t-org { display: block; font-weight: 650; color: var(--ink); margin-bottom: 0.2rem; }
+    .timeline h3 {
+      font-family: var(--font-serif); font-size: 1.38rem; font-weight: 500;
+      letter-spacing: -0.02em; margin: 0 0 0.4rem; line-height: 1.25;
+    }
+    .timeline p { margin: 0; color: var(--ink-soft); }
+    .earlier { padding: 1.3rem 0 0; color: var(--muted); font-size: 1.02rem; }
+    .earlier strong { color: var(--ink-soft); font-weight: 600; }
+    .exp-cta { margin-top: 1.85rem; }
+
+    /* Case studies */
+    .case-meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.3rem; }
+
+    /* Quote band */
+    .quote-band {
+      position: relative; color: var(--paper);
+      min-height: 24rem; display: flex; align-items: center;
+      isolation: isolate;
+    }
+    .quote-band img.bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center; z-index: 0;
+    }
+    .quote-band::after {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(90deg, rgba(16,32,51,.9) 0%, rgba(16,32,51,.76) 55%, rgba(16,32,51,.58) 100%);
+    }
+    .quote-inner { position: relative; z-index: 2; max-width: var(--max); margin: 0 auto; padding: 5rem 1.5rem; }
+    .quote-inner .kicker { color: var(--copper-soft); }
+    .quote-inner .rule { background: var(--copper-soft); }
+    .quote-inner blockquote { margin: 0; max-width: 42rem; }
+    .quote-inner blockquote p {
+      font-family: var(--font-serif); font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 400; line-height: 1.3; margin: 0 0 0.9rem; color: var(--paper);
+    }
+    .quote-inner cite {
+      font-style: normal; color: var(--on-navy-muted);
+      letter-spacing: 0.06em; text-transform: uppercase;
+      font-size: 0.82rem; font-weight: 650;
+    }
+
+    /* TNN */
+    #tnn { background: var(--navy-deep); color: var(--paper); padding: 0; }
+    .tnn-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); min-height: 26rem; }
+    .tnn-copy {
+      padding: 4.75rem 3.25rem 4.75rem max(1.5rem, calc((100vw - var(--max)) / 2 + 1.5rem));
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    #tnn .kicker { color: var(--copper-soft); }
+    #tnn .rule { background: var(--copper-soft); }
+    #tnn h2 {
+      color: var(--paper); font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.2vw, 2.55rem); font-weight: 500;
+      letter-spacing: -0.025em; margin: 0 0 0.8rem;
+    }
+    .tnn-slogan { font-family: var(--font-serif); font-size: 1.4rem; font-style: italic; color: var(--paper); margin: 0 0 1.15rem; }
+    .tnn-copy p { color: var(--on-navy-muted); margin: 0 0 1rem; }
+    .tnn-copy .hero-actions { margin-top: 0.85rem; }
+    .tnn-photo { position: relative; min-height: 20rem; }
+    .tnn-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .tnn-services { list-style: none; margin: 0.35rem 0 0; padding: 0; }
+    .tnn-services li { padding: 0.65rem 0; border-top: 1px solid rgba(244,241,235,.16); color: var(--on-navy-muted); }
+    .tnn-services li:last-child { border-bottom: 1px solid rgba(244,241,235,.16); }
+    .tnn-services strong { color: var(--paper); font-weight: 650; display: block; }
+
+    /* Contact CTA */
+    #contact { background: var(--navy-deep); color: var(--paper); padding: 5rem 0; }
+    .cta-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: center; }
+    #contact .kicker { color: var(--copper-soft); }
+    #contact .rule { background: var(--copper-soft); }
+    #contact h2 { color: var(--paper); }
+    #contact p { color: var(--on-navy-muted); margin: 0 0 1.4rem; }
+    .cta-ident {
+      display: flex; align-items: center; gap: 0.95rem; margin: 0 0 1.15rem;
+    }
+    .cta-ident img {
+      width: 3.5rem; height: 3.5rem; border-radius: 50%;
+      object-fit: cover; object-position: center 20%;
+      border: 2px solid var(--copper);
+      box-shadow: 0 4px 16px rgba(0,0,0,.28);
+    }
+    .contact-list { list-style: none; margin: 0; padding: 0; }
+    .contact-list li {
+      padding: 0.85rem 0; border-top: 1px solid rgba(244,241,235,.16);
+      display: flex; flex-direction: column; gap: 0.15rem;
+    }
+    .contact-list li:last-child { border-bottom: 1px solid rgba(244,241,235,.16); }
+    .contact-list .lbl {
+      font-size: 0.75rem; font-weight: 650; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--on-navy-muted);
+    }
+    .contact-list a { color: var(--paper); text-decoration: none; font-weight: 500; }
+    .contact-list a:hover { color: var(--copper-soft); }
+
+    /* Footer */
+    .site-footer { background: #0b1826; color: var(--on-navy-muted); padding: 2rem 1.5rem; font-size: 0.95rem; }
+    .footer-inner {
+      max-width: var(--max); margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem;
+    }
+    .site-footer a { color: var(--paper); text-decoration: none; }
+    .site-footer a:hover { color: var(--copper-soft); }
+    .footer-brand { color: var(--paper); font-weight: 600; }
+    .footer-right { display: flex; flex-wrap: wrap; gap: 0.35rem 0.65rem; align-items: baseline; }
+    .footer-tag { font-style: italic; }
+    .footer-copy { white-space: nowrap; }
+
+    @media (max-width: 960px) {
+      .hero { padding: 2rem 0 2.5rem; min-height: 0; display: block; }
+      .hero-inner { display: flex; flex-direction: column; grid-template-columns: 1fr; gap: 1.35rem; }
+      .hero-copy { display: contents; }
+      .hero-ident { order: 1; }
+      .portrait-stage { order: 2; width: min(300px, 72vw); flex-basis: auto; margin: 0 auto; }
+      .hero-actions { order: 3; }
+      .hero .lede { order: 4; margin: 0; }
+      .about-grid, .tnn-grid, .cta-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat { border-bottom: 1px solid var(--line); }
+      .stat:nth-child(2n) { border-right: 0; }
+      .stat:nth-last-child(-n+2) { border-bottom: 0; }
+      .cards-6, .cards-3 { grid-template-columns: 1fr 1fr; }
+      .about-visual .about-main img { height: 20rem; }
+      .about-portrait { right: 0.5rem; bottom: -1rem; }
+      .tnn-copy { padding: 3.25rem 1.5rem; }
+      .tnn-photo { min-height: 16rem; }
+      .industries-list li:not(:last-child)::after { content: none; margin: 0; }
+      .industries-list { gap: 0.45rem 1.6rem; }
+    }
+    @media (max-width: 640px) {
+      section:not(.hero), #contact { padding: 3.35rem 0; }
+      .hero { padding: 1.5rem 0 2rem; }
+      .hero h1 { font-size: 2.65rem; }
+      .hero .lede { font-size: 1.05rem; line-height: 1.55; }
+      .hero-role { display: flex; flex-direction: column; gap: 0.12rem; margin-bottom: 0; }
+      .hero-role .dot { display: none; }
+      .hero-actions { gap: 0.55rem; }
+      .hero-actions, .hero-actions .btn { width: 100%; }
+      .hero-actions .btn { padding: 0.65rem 1rem; }
+      .cards-6, .cards-3 { grid-template-columns: 1fr; }
+      .stat { padding: 1.35rem 1.1rem 1.15rem; }
+      .timeline li { grid-template-columns: 1fr; gap: 0.28rem; padding: 1.2rem 0; }
+      .cta-grid { gap: 1.5rem; }
+      .footer-inner { flex-direction: column; gap: 0.7rem; }
+      .footer-right { flex-direction: column; gap: 0.2rem; }
+      .footer-dot { display: none; }
+      .about-portrait { width: 6.25rem; height: 6.25rem; }
+      .industries-list { flex-direction: column; align-items: center; gap: 0.45rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="#top" aria-label="Seth Berg, home">
+        <span class="monogram" aria-hidden="true">SB</span>
+        <span class="logo-name">Seth Berg</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+      <div class="nav-wrap" id="site-nav">
+        <nav class="nav" aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#expertise">Expertise</a>
+          <a href="#experience">Experience</a>
+          <a href="#work">Work</a>
+          <a href="#tnn">TNN</a>
+          <a href="#insights">Insights</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="btn btn-primary header-cta" href="/resume/">View resume</a>
+      </div>
+    </div>
+  </header>
+  <div class="nav-backdrop" data-nav-backdrop></div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="hero-ident">
+            <p class="kicker">Technology leader</p>
+            <h1>Seth Berg</h1>
+            <p class="hero-role"><span class="role-a">CEO, Top-Notch Network</span><span class="dot" aria-hidden="true">·</span><span class="role-b">Systems Architecture, Versaterm</span></p>
+          </div>
+          <p class="lede">I align infrastructure, security, and teams with organizational goals. Over 20 years of progressive technology leadership—currently Senior DevOps Engineer, Systems Architecture at Versaterm, supporting mission-critical public-safety software, and founder of an IT, AI, and leadership consulting firm.</p>
+          <div class="hero-actions">
+            <a class="btn btn-on-dark" href="/resume/">View interactive resume</a>
+            <a class="btn btn-on-dark-ghost" href="#contact">Get in touch</a>
+            <a class="btn btn-on-dark-ghost" href="https://www.linkedin.com/in/sethberg" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <div class="portrait-stage">
+          <div class="portrait-backdrop" aria-hidden="true"></div>
+          <figure class="portrait-frame">
+            <img src="images/seth-portrait.jpg" width="449" height="543" alt="Portrait of Seth Berg, smiling, in an olive shirt against a leafy outdoor background.">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats" aria-label="Impact">
+      <div class="stats-grid">
+        <div class="stat">
+          <b>20+</b>
+          <span class="stat-label">Years leading IT and teams</span>
+          <span class="stat-sub">From hands-on network engineering to executive leadership</span>
+        </div>
+        <div class="stat">
+          <b>3,700+</b>
+          <span class="stat-label">Sites and public-safety agencies supported</span>
+        </div>
+        <div class="stat">
+          <b>8</b>
+          <span class="stat-label">Countries &amp; territories supported</span>
+          <span class="stat-sub">Across North America, Asia-Pacific, and Europe</span>
+        </div>
+        <div class="stat">
+          <b>6</b>
+          <span class="stat-label">Satellite headquarters offices</span>
+          <span class="stat-sub">Across North America and Asia</span>
+        </div>
+      </div>
+      <p class="stats-note">Combined across enterprise, campus, government, and client environments.</p>
+    </div>
+
+    <div class="industries">
+      <p class="industries-label">Industries served</p>
+      <ul class="industries-list">
+        <li>Public Safety &amp; Government</li>
+        <li>Retail &amp; Enterprise</li>
+        <li>Higher Education</li>
+        <li>Small &amp; Mid-size Business</li>
+        <li>IT, AI &amp; Leadership Consulting</li>
+      </ul>
+    </div>
+
+    <section id="about">
+      <div class="wrap about-grid reveal">
+        <div class="about-visual">
+          <figure class="about-main">
+            <img src="images/it-collaboration.jpg" width="1600" height="1068" alt="A professional team meeting in a conference room.">
+          </figure>
+          <img class="about-portrait" src="images/seth-avatar.jpg" width="400" height="400" alt="Seth Berg">
+        </div>
+        <div class="about-copy">
+          <p class="kicker">About</p>
+          <hr class="rule">
+          <h2>Leadership as a service to the work—and to the people who do it.</h2>
+          <p>Over two decades I have moved from hands-on network operations to leading people, vendors, and architectural decisions. That path—recruiting and coaching engineers, presenting roadmaps to executive leadership, and taking strategic initiatives from concept through ongoing support—is the work of a technology director, and it is the work I am building toward.</p>
+          <p>My philosophy is straightforward. Technology should serve the people and missions that depend on it. That means clear strategy, reliable systems, honest communication with executives, and a genuine investment in developing engineers. As founder and CEO of Top-Notch Network, I work from the belief that to lead is to serve, and that influence is measured by the value created for those in your care.</p>
+          <p>I am focused on director-level technology leadership: setting direction, developing people, and aligning infrastructure and security with organizational goals.</p>
+          <blockquote class="philosophy">
+            <p>“The privilege of influence is paid for by the sacrifice of self-interest.”</p>
+            <cite>On leadership</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="expertise">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Expertise</p>
+          <hr class="rule">
+          <h2>Areas of focus</h2>
+          <p>Drawn from roles across enterprise networking, cloud infrastructure, security, and team leadership. Full skill list on the <a href="/resume/">resume</a>.</p>
+        </div>
+        <div class="cards-6">
+          <article class="img-card reveal">
+            <div class="media"><img src="images/it-network.jpg" width="1600" height="1065" alt="Network cables seated in a server rack."></div>
+            <div class="body">
+              <h3>Enterprise network infrastructure</h3>
+              <p>Architectural design and governance for LAN, WAN, SD-WAN, wireless, and voice—including a retail estate of more than 1,680 remote sites, 7 distribution centers, and 6 satellite offices.</p>
+            </div>
+          </article>
+          <article class="img-card reveal">
+            <div class="media"><img src="images/it-security.jpg" width="1600" height="1067" alt="Close view of a cybersecurity operations interface."></div>
+            <div class="body">
+              <h3>Cloud infrastructure &amp; security</h3>
+              <p>Cloud infrastructure as code, Azure application gateway and cloud networking, CI/CD, and CNAPP research to strengthen the security posture of cloud workloads—including mission-critical public-safety software.</p>
+            </div>
+          </article>
+          <article class="img-card reveal">
+            <div class="media"><img src="images/it-collaboration.jpg" width="1600" height="1068" alt="A professional team meeting in a conference room."></div>
+            <div class="body">
+              <h3>Team leadership &amp; talent development</h3>
+              <p>Recruiting, coaching, and mentoring engineers; planning and appraising job results; and keeping teams trained and motivated across day-to-day operations and complex projects.</p>
+            </div>
+          </article>
+          <article class="img-card reveal">
+            <div class="media"><img src="images/it-workstation.jpg" width="1600" height="1067" alt="A dual-monitor workstation in a professional office."></div>
+            <div class="body">
+              <h3>Strategic planning &amp; executive alignment</h3>
+              <p>Translating technical roadmaps and performance statistics for executive leadership, and taking strategic initiatives from concept through deployment and ongoing support.</p>
+            </div>
+          </article>
+          <article class="img-card reveal">
+            <div class="media"><img src="images/it-servers.jpg" width="1600" height="1067" alt="A corridor of server racks in a modern data center."></div>
+            <div class="body">
+              <h3>Vendor &amp; carrier management</h3>
+              <p>Strategic partnerships with technology vendors and carriers to keep systems compatible, secure, and continuously delivering critical services.</p>
+            </div>
+          </article>
+          <article class="img-card reveal">
+            <div class="media"><img src="images/it-operations.jpg" width="1600" height="1067" alt="A monitor displaying systems and security-operations data."></div>
+            <div class="body">
+              <h3>Operational excellence</h3>
+              <p>Incident management, change management, and disaster recovery planning—with a bias for reliable releases, clear process, and security best practices.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Experience</p>
+          <hr class="rule">
+          <h2>Selected highlights</h2>
+          <p>A career spent close to the systems organizations cannot afford to miss—and to the teams that run them.</p>
+        </div>
+        <ol class="timeline reveal">
+          <li>
+            <div class="t-meta"><span class="t-org">Versaterm</span>January 2026 – Present</div>
+            <div>
+              <h3>Senior DevOps Engineer – Systems Architecture</h3>
+              <p>Manage, support, and mentor others on cloud infrastructure as code, including Azure App Gateway and cloud networking, for mission-critical public-safety software. Lead deployments and UAT with cross-functional teams, maintain CI/CD pipelines, and conduct CNAPP security research to strengthen cloud workloads.</p>
+            </div>
+          </li>
+          <li>
+            <div class="t-meta"><span class="t-org">PetSmart, Corporate Office</span>May 2025 – January 2026</div>
+            <div>
+              <h3>Manager – Store &amp; DC Network Infrastructure</h3>
+              <p>Led architectural design and governance for high-impact enterprise projects aligned to organizational objectives across more than 1,680 remote sites, 7 distribution centers, and 6 satellite offices. Mentored engineers, managed vendor partnerships, and presented project progress, technical roadmaps, and performance statistics to executive leadership.</p>
+            </div>
+          </li>
+          <li>
+            <div class="t-meta"><span class="t-org">PetSmart, Corporate Office</span>August 2022 – May 2025</div>
+            <div>
+              <h3>Lead – Enterprise Network Engineer</h3>
+              <p>Coached and reviewed the team on network and point-of-sale issues, tickets, and day-to-day operations. Recruited, selected, oriented, and trained employees, and managed strategic partnerships with multiple vendors.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="earlier"><strong>Earlier PetSmart roles, 2010–2022:</strong> Manager, System Administrators; Supervisor, System Administrators; Senior System Engineer; Systems Administrator; Senior Network Engineer; Network Engineer I; Network Technician I; and Helpdesk Analyst – Tier 2 and Tier 1 Lead. Career began in campus network operations (2008–2010). Details, dates, and accomplishments are on the full resume.</p>
+        <div class="exp-cta"><a class="btn btn-primary" href="/resume/">View interactive resume</a></div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Featured work</p>
+          <hr class="rule">
+          <h2>Highlights from the work</h2>
+          <p>Three stories drawn from the resume—scope and responsibilities as they were written, ready to expand when more outcomes can be published.</p>
+        </div>
+        <div class="cards-3">
+          <article class="img-card reveal">
+            <div class="media"><img src="images/it-datacenter.jpg" width="1600" height="898" alt="Aisle of illuminated server racks in a data center."></div>
+            <div class="body">
+              <p class="case-meta">PetSmart · Network architecture &amp; governance</p>
+              <h3>Governing a distributed retail estate</h3>
+              <p>More than 1,680 remote sites, 7 distribution centers, and 6 satellite offices sat inside an architectural scope I governed—designing for organizational objectives and reporting progress, roadmaps, and performance to executive leadership.</p>
+            </div>
+          </article>
+          <article class="img-card reveal">
+            <div class="media"><img src="images/it-security.jpg" width="1600" height="1067" alt="Cybersecurity interface used to represent cloud security work."></div>
+            <div class="body">
+              <p class="case-meta">Versaterm · Cloud infrastructure &amp; CNAPP</p>
+              <h3>Securing public-safety cloud workloads</h3>
+              <p>At Versaterm I manage cloud infrastructure as code, Azure networking, and CI/CD for mission-critical public-safety software, lead deployments and UAT with engineering teams, and conduct CNAPP research to strengthen cloud security posture.</p>
+            </div>
+          </article>
+          <article class="img-card reveal">
+            <div class="media"><img src="images/it-collaboration.jpg" width="1600" height="1068" alt="Colleagues collaborating around a conference table."></div>
+            <div class="body">
+              <p class="case-meta">Leadership · Coaching &amp; talent development</p>
+              <h3>Building the team that runs the work</h3>
+              <p>From helpdesk leadership through infrastructure management, I have recruited, coached, and appraised engineers while still doing the technical work—keeping teams trained, motivated, and close to the systems they run.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <aside class="quote-band" id="philosophy">
+      <img class="bg" src="images/it-datacenter.jpg" width="1600" height="898" alt="">
+      <div class="quote-inner reveal">
+        <p class="kicker">Leadership philosophy</p>
+        <hr class="rule">
+        <blockquote>
+          <p>“The privilege of influence is paid for by the sacrifice of self-interest.”</p>
+          <cite>Seth Berg, on leadership</cite>
+        </blockquote>
+      </div>
+    </aside>
+
+    <section id="tnn">
+      <div class="tnn-grid">
+        <div class="tnn-copy reveal">
+          <p class="kicker">The firm</p>
+          <hr class="rule">
+          <h2>Top-Notch Network</h2>
+          <p class="tnn-slogan">“Elevating those who elevate the world.”</p>
+          <p>I founded Top-Notch Network LLC as an IT, AI, and leadership consulting firm—a trusted outside perspective for service-driven leaders and organizations. We help optimize the systems of those leaders, whether the work is cloud architecture, IT infrastructure, security, or executive coaching, so their impact can scale.</p>
+          <ul class="tnn-services">
+            <li><strong>Executive stewardship &amp; coaching</strong> Leadership auditing to optimize utility and empower the people in a leader’s care.</li>
+            <li><strong>Cloud &amp; on-prem architecture</strong> Resilient, high-availability infrastructure as a foundation for scale.</li>
+            <li><strong>Impact &amp; security auditing</strong> Operational and security reviews to harden posture and secure critical assets.</li>
+            <li><strong>Operations &amp; governance advisory</strong> Strategic frameworks and ITSM processes for stable, repeatable delivery.</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-on-dark" href="https://top-notchnetwork.com" rel="noopener noreferrer">Visit top-notchnetwork.com</a>
+          </div>
+        </div>
+        <div class="tnn-photo">
+          <img src="images/it-earth.jpg" width="1600" height="1065" alt="Earth at night, evoking global infrastructure and connected systems.">
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials are ready to restore when Seth has permissioned quotes.
+         Until then this section is hidden so the page does not show placeholder cards.
+    <section id="testimonials">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Testimonials</p>
+          <hr class="rule">
+          <h2>What colleagues might say</h2>
+          <p>Replace each card with a recommendation you have permission to use (name, role, and relationship).</p>
+        </div>
+        <div class="quotes">
+          <article class="t-card">
+            <span class="chip">Testimonial placeholder</span>
+            <blockquote>“[Add a short quote about how Seth leads teams, communicates with executives, or delivers infrastructure work.]”</blockquote>
+            <p class="t-who"><strong>[Add name]</strong>[Add role and relationship]</p>
+          </article>
+          <article class="t-card">
+            <span class="chip">Testimonial placeholder</span>
+            <blockquote>“[Add a short quote about mentorship, vendor partnership, or operating at scale.]”</blockquote>
+            <p class="t-who"><strong>[Add name]</strong>[Add role and relationship]</p>
+          </article>
+          <article class="t-card">
+            <span class="chip">Testimonial placeholder</span>
+            <blockquote>“[Add a short quote from a manager, engineer, or TNN client.]”</blockquote>
+            <p class="t-who"><strong>[Add name]</strong>[Add role and relationship]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    -->
+
+    <section id="insights">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Insights</p>
+          <hr class="rule">
+          <h2>Writing &amp; notes</h2>
+          <p>A future home for short essays on infrastructure, security, and leading technical teams. The titles below are examples only—not published pieces.</p>
+        </div>
+        <div class="cards-3">
+          <article class="img-card reveal">
+            <div class="media"><img src="images/it-servers.jpg" width="1600" height="1067" alt="Data-center corridor used as a stand-in image for a future essay."></div>
+            <div class="body">
+              <span class="chip">Example title</span>
+              <h3>Governance for a distributed estate</h3>
+              <p>What architectural standards, vendor strategy, and executive reporting look like when the network spans more than a thousand sites.</p>
+            </div>
+          </article>
+          <article class="img-card reveal">
+            <div class="media"><img src="images/it-code.jpg" width="1600" height="1067" alt="Colorful source code on a display, used as a stand-in image for a future essay."></div>
+            <div class="body">
+              <span class="chip">Example title</span>
+              <h3>CNAPP in practice for public-safety workloads</h3>
+              <p>A practical look at strengthening cloud security posture when the software itself is mission-critical.</p>
+            </div>
+          </article>
+          <article class="img-card reveal">
+            <div class="media"><img src="images/it-hands.jpg" width="1600" height="1067" alt="Hands at a laptop keyboard, used as a stand-in image for a future essay."></div>
+            <div class="body">
+              <span class="chip">Example title</span>
+              <h3>Coaching engineers while still doing the work</h3>
+              <p>How to recruit, train, and appraise a technical team without losing the craft that earned you the right to lead them.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap cta-grid">
+        <div class="cta-copy">
+          <p class="kicker">Contact</p>
+          <hr class="rule">
+          <div class="cta-ident">
+            <img src="images/seth-avatar.jpg" width="400" height="400" alt="Seth Berg">
+            <h2>Let’s talk.</h2>
+          </div>
+          <p>I welcome conversations about technology leadership, infrastructure and security strategy, or how Top-Notch Network can help. For firm inquiries you can also use the contact path on the TNN site.</p>
+          <div class="hero-actions">
+            <a class="btn btn-on-dark" href="mailto:seth.m.berg@gmail.com">Email Seth</a>
+            <a class="btn btn-on-dark-ghost" href="https://www.linkedin.com/in/sethberg" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn btn-on-dark-ghost" href="/resume/">View resume</a>
+          </div>
+        </div>
+        <ul class="contact-list">
+          <li><span class="lbl">Email</span><a href="mailto:seth.m.berg@gmail.com">seth.m.berg@gmail.com</a></li>
+          <li><span class="lbl">LinkedIn</span><a href="https://www.linkedin.com/in/sethberg" rel="noopener noreferrer">linkedin.com/in/sethberg</a></li>
+          <li><span class="lbl">Resume</span><a href="/resume/">Interactive resume</a></li>
+          <li><span class="lbl">Firm</span><a href="https://top-notchnetwork.com" rel="noopener noreferrer">top-notchnetwork.com</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <span class="footer-brand">Seth Berg</span>
+        · <a href="/resume/">Resume</a>
+        · <a href="https://top-notchnetwork.com" rel="noopener noreferrer">Top-Notch Network</a>
+      </div>
+      <div class="footer-right">
+        <span class="footer-tag">Elevating those who elevate the world.</span>
+        <span aria-hidden="true" class="footer-dot">·</span>
+        <span class="footer-copy">© 2026 Seth Berg</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('site-nav');
+      var backdrop = document.querySelector('[data-nav-backdrop]');
+      function setOpen(open) {
+        document.body.classList.toggle('nav-open', open);
+        if (btn) {
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        }
+      }
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          setOpen(!document.body.classList.contains('nav-open'));
+        });
+        nav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () { setOpen(false); });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') setOpen(false);
+        });
+        if (backdrop) backdrop.addEventListener('click', function () { setOpen(false); });
+      }
+
+      var links = nav ? Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')) : [];
+      var sections = links.map(function (a) {
+        return document.querySelector(a.getAttribute('href'));
+      }).filter(Boolean);
+      function setCurrent(id) {
+        links.forEach(function (a) {
+          var on = a.getAttribute('href') === '#' + id;
+          if (on) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        });
+      }
+      if (sections.length && 'IntersectionObserver' in window) {
+        var current = '';
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) current = entry.target.id;
+          });
+          if (current) setCurrent(current);
+        }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+        sections.forEach(function (sec) { spy.observe(sec); });
+      }
+
+      var els = document.querySelectorAll('.reveal');
+      if (!els.length) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        els.forEach(function (el) { el.classList.add('on'); });
+        return;
+      }
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('on'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('on');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>

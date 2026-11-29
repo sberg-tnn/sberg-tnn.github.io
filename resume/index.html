@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seth Berg // Netrunner Resume</title>
+<meta name="description" content="Interactive résumé of Seth Berg: technology leader with over 20 years of progressive leadership and technology experience.">
+<link rel="canonical" href="https://seth-berg.top-notchnetwork.com/resume/">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f0e13; --panel:#131218; --panel2:#17161d; --in1:#141319; --in2:#0c0b10;
+    --a:#39ff6a; --a-rgb:57,255,106; --a2:#8dffa8; --a3:#0f5a24; --a3-rgb:15,90,36;
+    --link:#8dffa8; --me:#c9ced6; --me-rgb:201,206,214; --hi:#fcee0a; --g2:#ff003c;
+    --r:#ff003c; --r-rgb:255,0,60; --r2:#c5003c; --r2-rgb:197,0,60; --y:#fcee0a; --y-rgb:252,238,10;
+    --text:#ecf2ec; --dim:#9aa69e; --err:#ff7265; --on-a:#0b0a0e;
+    --caret:#39ff6a; --live:#ff003c; --livetext:#39ff6a;
+    --mono:'Share Tech Mono',ui-monospace,Menlo,Consolas,monospace;
+    --head:'Rajdhani','Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--mono)}
+  body{min-height:100vh;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(var(--a3-rgb),.32), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(var(--a-rgb),.07), transparent 60%),
+      repeating-linear-gradient(90deg, rgba(var(--a-rgb),.03) 0 1px, transparent 1px 60px),
+      repeating-linear-gradient(0deg, rgba(var(--a-rgb),.03) 0 1px, transparent 1px 60px),
+      var(--bg);
+  }
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.2) 0 1px, transparent 1px 3px);mix-blend-mode:multiply}
+  .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--a);color:#000;padding:6px;z-index:200}
+
+  /* HUD top bar */
+  header.hud{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:14px 24px;border-bottom:1px solid rgba(var(--a-rgb),.28);background:linear-gradient(90deg,rgba(var(--a-rgb),.07),transparent 40%,rgba(var(--a-rgb),.04))}
+  .brand{font-family:var(--head);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:1.5rem;position:relative;color:var(--a)}
+  .brand span{color:var(--a)}
+  .stat{display:flex;gap:18px;font-size:.8rem;color:var(--dim);text-transform:uppercase;letter-spacing:.12em;flex-wrap:wrap}
+  .stat b{color:var(--a);font-weight:400}
+  .stat .live{color:var(--livetext)} .stat .live::before{content:"● ";color:var(--live);animation:pulse 1.4s infinite}
+  @keyframes pulse{50%{opacity:.25}}
+
+  /* glitch */
+  .glitch{position:relative;display:inline-block}
+  .glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;overflow:hidden}
+  .glitch::before{color:var(--a);transform:translate(2px,0);clip-path:inset(0 0 60% 0);animation:g1 3.2s infinite steps(1)}
+  .glitch::after{color:var(--g2);transform:translate(-2px,0);clip-path:inset(55% 0 0 0);animation:g2 2.7s infinite steps(1)}
+  @keyframes g1{0%,92%{transform:translate(0);opacity:0}93%{transform:translate(3px,-1px);opacity:1}96%{transform:translate(-2px,1px);opacity:1}100%{opacity:0}}
+  @keyframes g2{0%,88%{transform:translate(0);opacity:0}89%{transform:translate(-3px,1px);opacity:1}93%{transform:translate(2px,0);opacity:1}100%{opacity:0}}
+
+  main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:22px;padding:22px;max-width:1400px;margin:0 auto}
+  @media (max-width:900px){main{grid-template-columns:1fr;padding:14px}}
+
+  /* clipped panels */
+  .panel{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
+    padding:2px}
+  .panel::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--a),transparent 35%,transparent 65%,var(--a3));
+    clip-path:inherit;z-index:0}
+  .panel>.inner{position:relative;z-index:1;background:linear-gradient(180deg,var(--in1),var(--in2));height:100%;
+    clip-path:polygon(0 0,calc(100% - 21px) 0,100% 21px,100% 100%,21px 100%,0 calc(100% - 21px))}
+  .ptitle{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-family:var(--head);font-weight:700;
+    text-transform:uppercase;letter-spacing:.16em;font-size:.95rem;border-bottom:1px solid rgba(var(--a-rgb),.25);
+    background:linear-gradient(90deg,rgba(var(--a-rgb),.10),transparent)}
+  .ptitle .tag{font-family:var(--mono);font-size:.72rem;color:var(--on-a);background:var(--a);padding:2px 8px;
+    clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+  .alt .ptitle{background:linear-gradient(90deg,rgba(var(--a3-rgb),.35),transparent);border-color:rgba(var(--a-rgb),.28)}
+  .alt .ptitle .tag{background:var(--hi)}
+
+  /* terminal */
+  #term{height:min(68vh,720px);overflow-y:auto;padding:16px 18px 8px;font-size:1rem;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:var(--text)}
+  #term .sys{color:var(--a2)} #term .hdr{color:var(--a);font-family:var(--head);font-weight:700;letter-spacing:.12em}
+  #term .err{color:var(--err)} #term .echo{color:var(--a)} #term .acc{color:var(--hi)}
+  #term a{color:var(--link);text-decoration:underline} #term a:hover,#term a:focus{background:var(--link);color:#000}
+  .prompt{display:flex;align-items:center;gap:8px;padding:10px 18px 14px;border-top:1px dashed rgba(var(--a-rgb),.25)}
+  .prompt label{color:var(--a);white-space:nowrap}
+  #cmd{flex:1;background:transparent;border:0;outline:none;color:var(--a);font:inherit;font-size:1rem;caret-color:var(--caret);min-width:0}
+  #cmd:focus-visible{box-shadow:0 1px 0 var(--a)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 16px}
+  .chips button{font:inherit;font-size:.8rem;color:var(--a);background:rgba(var(--a-rgb),.06);border:1px solid rgba(var(--a-rgb),.45);
+    padding:5px 12px;cursor:pointer;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+  .chips button:hover,.chips button:focus-visible{background:var(--a);color:#000;outline:none}
+
+  /* side column */
+  aside{display:flex;flex-direction:column;gap:22px}
+  .feed{padding:14px;display:flex;flex-direction:column;gap:12px;max-height:46vh;overflow-y:auto}
+  .msg{display:grid;grid-template-columns:42px 1fr;gap:10px;opacity:0;transform:translateX(16px);animation:in .45s forwards}
+  @keyframes in{to{opacity:1;transform:none}}
+  .avatar{width:42px;height:42px;display:grid;place-items:center;font-family:var(--head);font-weight:700;color:var(--on-a);background:var(--a);
+    clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+  .bubble{background:rgba(var(--a-rgb),.07);border-left:2px solid var(--a);padding:8px 12px;font-size:.88rem;line-height:1.45}
+  .who{font-family:var(--head);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;color:var(--a);margin-bottom:2px}
+  .typing{color:var(--dim);font-size:.8rem;padding:0 14px 12px}
+  .typing i{display:inline-block;width:6px;height:6px;margin:0 2px;background:var(--a);animation:pulse 1s infinite}
+  .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+
+  .dossier{padding:14px 16px;font-size:.88rem}
+  .dossier dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+  .dossier dt{color:var(--dim);text-transform:uppercase;letter-spacing:.1em;font-size:.75rem;padding-top:2px}
+  .dossier dd{margin:0;color:var(--text)}
+  .bar{height:6px;background:rgba(var(--a3-rgb),.5);margin-top:12px;position:relative;overflow:hidden}
+  .bar::after{content:"";position:absolute;inset:0;width:78%;background:linear-gradient(90deg,var(--a3),var(--a2),var(--a))}
+  .barlbl{display:flex;justify-content:space-between;font-size:.7rem;color:var(--dim);margin-top:4px;text-transform:uppercase;letter-spacing:.12em}
+  .barlbl b{color:var(--hi);font-weight:400}
+
+  .homelink{font-family:var(--head);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:var(--link);text-decoration:none;border:1px solid currentColor;padding:4px 10px;white-space:nowrap}
+  .homelink:hover,.homelink:focus-visible{background:rgba(var(--a-rgb),.12)}
+  footer a{color:var(--link)}
+  footer{text-align:center;font-size:.72rem;color:var(--dim);letter-spacing:.2em;text-transform:uppercase;padding:10px 0 22px}
+  ::selection{background:var(--a);color:var(--on-a)}
+  ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--a3)}
+
+  /* ===== v2: glow + category colour system ===== */
+  .brand{text-shadow:0 0 6px rgba(var(--a-rgb),.65),0 0 18px rgba(var(--a-rgb),.3)}
+  main{filter:drop-shadow(0 0 7px rgba(var(--a-rgb),.16))}
+  .ptitle>span:first-child{text-shadow:0 0 6px rgba(var(--a-rgb),.45)}
+  .stat .live::before{text-shadow:0 0 6px var(--live)}
+  #term .hdr{color:var(--a);text-shadow:0 0 6px rgba(var(--a-rgb),.55)}
+  #term .sys{color:var(--a2);opacity:.85}
+  .prompt label{color:var(--a);text-shadow:0 0 6px rgba(var(--a-rgb),.5)}
+  #cmd{color:var(--a)}
+  .chips button:hover,.chips button:focus-visible{box-shadow:0 0 12px rgba(var(--a-rgb),.55)}
+  .tag-b{display:inline-block;font-size:.72em;line-height:1.35;padding:0 6px;margin-right:6px;font-weight:700;letter-spacing:.08em;
+    color:var(--on-a);clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);vertical-align:1px}
+  .b-role{background:var(--r2);color:#fff} .b-cert,.b-edu{background:var(--y);color:#000}
+  .b-skill{background:var(--a)}
+  #term .role{color:var(--r);font-weight:700;text-shadow:0 0 7px rgba(var(--r-rgb),.6)}
+  #term .org{color:var(--y);font-weight:700;text-shadow:0 0 7px rgba(var(--y-rgb),.45)} #term .date{color:var(--y);text-shadow:0 0 7px rgba(var(--y-rgb),.4)}
+  #term .certs{display:block;border-left:2px solid var(--y);padding-left:12px;margin:2px 0;background:linear-gradient(90deg,rgba(var(--y-rgb),.07),transparent 35%)}
+  #term .job{display:block;border-left:2px solid var(--r);padding-left:12px;margin:2px 0;background:linear-gradient(90deg,rgba(var(--r-rgb),.08),transparent 35%)}
+  #term .job .bl{color:var(--a)}
+  #term .grp{color:var(--dim);font-size:.82em;letter-spacing:.14em}
+  .chip{display:inline-block;margin:3px 4px 3px 0;padding:1px 9px;font-size:.88em;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+  .chip.tech{background:rgba(var(--a-rgb),.14);color:var(--a);box-shadow:inset 0 0 0 1px rgba(var(--a-rgb),.55)}
+  .chip.lead{background:rgba(var(--a-rgb),.04);color:var(--a2);box-shadow:inset 0 0 0 1px rgba(var(--a-rgb),.3)}
+  #term .cert{color:var(--text)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(var(--a-rgb),.25);font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+  .legend .lg::before{background:var(--a);box-shadow:0 0 6px var(--a)} .legend .lr::before{background:var(--r);box-shadow:0 0 7px var(--r)} .legend .ly::before{background:var(--y);box-shadow:0 0 7px var(--y)}
+  .msg.t-exp .avatar{background:var(--r2);color:#fff} .msg.t-exp .bubble{border-color:var(--r);background:rgba(var(--r2-rgb),.12);box-shadow:-4px 0 10px -6px rgba(var(--r-rgb),.9)} .msg.t-exp .who{color:var(--r);text-shadow:0 0 6px rgba(var(--r-rgb),.55)}
+  .msg.t-cert .avatar{background:var(--y);color:#000} .msg.t-cert .bubble{border-color:var(--y);background:rgba(var(--y-rgb),.08);box-shadow:-4px 0 10px -6px rgba(var(--y-rgb),.9)} .msg.t-cert .who{color:var(--y);text-shadow:0 0 6px rgba(var(--y-rgb),.5)}
+  .msg.t-skill .avatar{background:var(--a)} .msg.t-skill .bubble{border-color:var(--a);background:rgba(var(--a-rgb),.08)} .msg.t-skill .who{color:var(--a)}
+  .dossier dd.role{color:var(--r);text-shadow:0 0 6px rgba(var(--r-rgb),.5)} .dossier dd .org{color:var(--y);text-shadow:0 0 6px rgba(var(--y-rgb),.4)}
+  .alt .ptitle .tag{background:var(--y);color:#000;font-weight:700}
+  .stat .live{color:var(--r);text-shadow:0 0 6px rgba(var(--r-rgb),.6)}
+  .bar::after{box-shadow:0 0 10px rgba(var(--a-rgb),.6)}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .msg{opacity:1;transform:none}
+    .glitch::before,.glitch::after{display:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#cmd">Skip to terminal input</a>
+<header class="hud">
+  <div class="brand glitch" data-text="SETH BERG//RESUME">SETH BERG<span>//</span>RESUME</div>
+  <a class="homelink" href="/">&lt; Home</a>
+  <div class="stat" aria-hidden="true">
+    <span>NODE <b id="node">7F-2A</b></span><span>UPLINK <b>SECURE</b></span><span>TIME <b id="clock">--:--:--</b></span><span class="live">LIVE</span>
+  </div>
+</header>
+
+<main id="main">
+  <section class="panel" aria-label="Interactive resume terminal">
+    <div class="inner">
+      <div class="ptitle"><span>&gt;_ Terminal // Seth Berg</span><span class="tag">ROOT</span></div>
+      <div id="term" role="log" aria-live="polite" tabindex="0"></div>
+      <div class="prompt">
+        <label for="cmd">user@uplink:~$</label>
+        <input id="cmd" type="text" autocomplete="off" spellcheck="false" aria-describedby="cmdhint" placeholder="type /help">
+      </div>
+      <div class="chips" id="chips" aria-label="Quick commands"></div>
+      <p id="cmdhint" class="skip">Type a command such as /help and press Enter. Arrow up and down cycle history. Tab autocompletes.</p>
+    </div>
+  </section>
+
+  <aside>
+    <section class="panel alt" aria-label="Incoming messages">
+      <div class="inner">
+        <div class="ptitle"><span>✉ Incoming // Messages</span><span class="tag">ENCRYPTED</span></div>
+        <div class="feed" id="feed"></div>
+        <div class="typing" id="typing" aria-hidden="true">contact is typing <i></i><i></i><i></i></div>
+      </div>
+    </section>
+    <section class="panel" aria-label="Dossier">
+      <div class="inner">
+        <div class="ptitle"><span>◈ Dossier</span><span class="tag">ID</span></div>
+        <div class="dossier">
+          <dl id="dossier"></dl>
+          <div class="legend" aria-label="Colour key"><span class="lg">Sections / skills</span><span class="lr">Roles / alerts</span><span class="ly">Employers / dates / certs</span></div>
+          <div class="bar" aria-hidden="true"></div>
+          <div class="barlbl" aria-hidden="true"><span>Signal integrity</span><b>78%</b></div>
+        </div>
+      </div>
+    </section>
+  </aside>
+</main>
+<footer>// end of transmission // <a href="/">Return to home page</a> //</footer>
+
+<script>
+/* ===== RESUME DATA (single source of truth; mirrors the original terminal site) ===== */
+const RESUME = {
+ "name": "Seth Berg",
+ "title": "Senior DevOps Engineer – Systems Architecture",
+ "phone": "REDACTED",
+ "summary": "Results-driven technology leader with over 20 years of progressive leadership & technology experience. Skilled in strategic planning, team management, and cross-functional collaboration. Demonstrates expertise in aligning technology strategies with organizational goals to achieve desired results.",
+ "skills": [
+  "Operational Excellence",
+  "Network Infrastructure",
+  "Vendor & Carrier Management",
+  "Strategic Planning",
+  "Incident Management",
+  "Security Best Practices",
+  "SD-WAN, Wireless, Voice",
+  "Disaster Recovery Planning",
+  "Cloud Infrastructure",
+  "Change Management",
+  "Talent Development",
+  "Team Leadership"
+ ],
+ "experience": [
+  {
+   "org": "Versaterm",
+   "dates": "01-12-2026 - Present",
+   "role": "Senior DevOps Engineer – Systems Architecture",
+   "bullets": [
+    "Manage, support, & mentor others on cloud infrastructure as code, including Azure App Gateway and cloud networking, delivering secure and scalable environments for mission-critical public-safety software.",
+    "Conduct CNAPP (Cloud-Native Application Protection Platform) security research and development to strengthen the security posture of cloud workloads and infrastructure.",
+    "Lead deployments and UAT testing with cross-functional engineering teams, ensuring changes are validated and released reliably to production environments.",
+    "Maintain CI/CD pipelines, troubleshoot infrastructure and deployment issues, and support Professional Standards applications used by police and public-safety agencies."
+   ]
+  },
+  {
+   "org": "PetSmart - Corporate Office",
+   "dates": "05-05-2025 - 01-02-2026",
+   "role": "Manager – Store & DC Network Infrastructure",
+   "bullets": [
+    "Led the architectural design and governance for complex, high-impact enterprise projects, ensuring solutions were scalable, maintainable, and aligned with strategic organizational objectives for over 1680 remote sites, 7 distribution centers, 5 satellite offices.",
+    "Mentored and guided engineers in advanced technical practices, architectural principles, and quality assurance processes, resulting in improvements to new and existing platforms.",
+    "Drove innovation by continuously assessing new industry technologies and proposing strategic improvements to core operational processes and technical architecture.",
+    "Took ownership of strategic initiatives from concept through deployment and ongoing support, managing cross-functional technical teams and key stakeholders to deliver successful outcomes.",
+    "Presented and reviewed project progress, technical roadmaps, and performance statistics with executive leadership, translating complex technical concepts into business value.",
+    "Managed strategic partnerships with key technology vendors and external partners to ensure system compatibility, security, and continuous delivery of critical services."
+   ]
+  },
+  {
+   "org": "PetSmart - Corporate Office",
+   "dates": "08-15-2022 - 05-04-2025",
+   "role": "Lead – Enterprise Network Engineer",
+   "bullets": [
+    "Mentor / Coach and review team member’s inbound calls regarding network and point-of-sale related issues",
+    "Mentor / Coach team members on network and point-of-sale related tickets, day-to-day tasks, network devices, circuits, registers and servers",
+    "Keeping employees motivated and organizing appropriate training",
+    "Maintain staff by recruiting, selecting, orienting and training employees",
+    "Accomplish staff job results by leading, coaching, and counseling employees; planning, guiding and appraising job results",
+    "Manage strategic partnerships with multiple vendors and other companies"
+   ]
+  },
+  {
+   "org": "PetSmart - Corporate Office",
+   "dates": "05-20-2019 - 08-14-2022",
+   "role": "Sr. System Engineer",
+   "bullets": [
+    "Install, maintain, and troubleshoot local and remote enterprise network devices",
+    "Install, maintain, and troubleshoot local and remote enterprise telephony services",
+    "Install, maintain, and troubleshoot local and remote enterprise wireless network equipment",
+    "Troubleshoot and resolve network related incidents and day-to-day tasks",
+    "Design, test and implement network solutions for LAN, MAN, and WAN networks",
+    "Design, test and implement network solutions for business projects",
+    "Monitor server and network events for the company"
+   ]
+  },
+  {
+   "org": "PetSmart - Corporate Office",
+   "dates": "06-25-2018 - 05-19-2019",
+   "role": "Manager, System Administrators",
+   "bullets": [
+    "Review and approve enterprise equipment needs for the company",
+    "Manage strategic partnerships with multiple vendors and other companies",
+    "Coach and review team member’s inbound calls regarding network and point-of-sale related issues",
+    "Coach team members on network and point-of-sale related tickets, day-to-day tasks, network devices, circuits, registers and servers",
+    "Keeping employees motivated and organizing appropriate training",
+    "Maintain staff by recruiting, selecting, orienting and training employees",
+    "Accomplish staff job results by leading, coaching, and counseling employees; planning, guiding and appraising job results",
+    "Review and present weekly, monthly and quarterly team statistics to company executives",
+    "Monitor server and network events for the company"
+   ]
+  },
+  {
+   "org": "PetSmart - Corporate Office",
+   "dates": "06-12-2017 - 06-24-2018",
+   "role": "Supervisor, System Administrators",
+   "bullets": [
+    "Coach and review team member’s inbound calls regarding network and point-of-sale related issues",
+    "Coach team members on network and point-of-sale related tickets, day-to-day tasks, network devices, circuits, registers and servers",
+    "Install, maintain, and troubleshoot large scale local and remote enterprise wireless network equipment",
+    "Monitor server and network events for the company",
+    "Keeping employees motivated and organizing appropriate training",
+    "Maintain staff by recruiting, selecting, orienting and training employees",
+    "Accomplish staff job results by leading, coaching, and counseling employees; planning, guiding and appraising job results",
+    "Review and present weekly, monthly and quarterly team statistics to company executives",
+    "Research, review and approve enterprise equipment needs for the company",
+    "Install, maintain, and troubleshoot local and remote enterprise network devices",
+    "Troubleshoot and resolve network and point-of-sale related tickets, day-to-day tasks, network devices, circuits, registers and servers"
+   ]
+  },
+  {
+   "org": "PetSmart - Corporate Office",
+   "dates": "06-20-2016 - 06-11-2017",
+   "role": "Systems Administrator",
+   "bullets": [
+    "Install, maintain, and troubleshoot remote or local enterprise network and server equipment",
+    "Install, maintain, and troubleshoot local and remote enterprise telephony services",
+    "Install, maintain, and troubleshoot local and remote enterprise wireless network equipment",
+    "Answer inbound calls regarding enterprise related issues",
+    "Troubleshoot and resolve enterprise related tickets and day-to-day tasks",
+    "Monitor server and enterprise events for the company"
+   ]
+  },
+  {
+   "org": "PetSmart - Corporate Office",
+   "dates": "12-14-2015 - 06-19-2016",
+   "role": "Sr. Network Engineer",
+   "bullets": [
+    "Install, maintain, and troubleshoot local and remote enterprise network devices",
+    "Install, maintain, and troubleshoot local and remote enterprise telephony services",
+    "Install, maintain, and troubleshoot local and remote enterprise wireless network equipment",
+    "Answer inbound calls regarding network related issues",
+    "Troubleshoot and resolve enterprise network related tickets and day-to-day tasks",
+    "Design, test and implement network solutions for LAN, MAN, and WAN networks",
+    "Design, test and implement network solutions for business projects",
+    "Monitor server and network events for the company"
+   ]
+  },
+  {
+   "org": "PetSmart - Corporate Office",
+   "dates": "07-27-2015 - 12-13-2015",
+   "role": "Network Engineer I",
+   "bullets": [
+    "Install, maintain, and troubleshoot local and remote enterprise network devices",
+    "Answer inbound calls regarding network related issues",
+    "Troubleshoot and resolve network related tickets, day-to-day tasks, network devices, and circuits",
+    "Design, test and implement network solutions for LAN, MAN, and WAN networks",
+    "Design, test and implement network solutions for business projects",
+    "Monitor server and network events for the company",
+    "Install, maintain, and troubleshoot large scale local and remote enterprise telephony services"
+   ]
+  },
+  {
+   "org": "PetSmart - Corporate Office",
+   "dates": "10-14-2013 - 07-26-2015",
+   "role": "Network Technician I",
+   "bullets": [
+    "Install, maintain, and troubleshoot local and remote enterprise network devices",
+    "Answer inbound calls regarding network related issues",
+    "Troubleshoot and resolve network related tickets, day-to-day tasks, network devices, and circuits",
+    "Monitor server and network events for the company",
+    "Install, maintain, and troubleshoot large scale local and remote enterprise telephony services"
+   ]
+  },
+  {
+   "org": "PetSmart - Corporate Office",
+   "dates": "03-11-2010 - 10-13-2013",
+   "role": "Helpdesk Analyst – Tier 2 and Tier 1 Lead",
+   "bullets": [
+    "Coach team members on point-of-sale related tickets, day-to-day tasks for registers and servers",
+    "Managing department budget as well as multiple vendors for hardware/software (Asset Management)",
+    "Assist Helpdesk Tier 1 Specialists with any questions",
+    "Answer inbound calls regarding store technical problems",
+    "Evaluate and troubleshoot computer, server, and network related issues",
+    "Create tickets for a proprietary ticket system",
+    "Monitor server and network events for the company"
+   ]
+  },
+  {
+   "org": "Phoenix College, Maricopa Community College District",
+   "dates": "03-05-2008 - 02-25-2010",
+   "role": "Network Technician (Temp – Full Time)",
+   "bullets": [
+    "Install, maintain, and troubleshoot computer hardware and software",
+    "Install, maintain, and troubleshoot routers and switches",
+    "Deploy and maintain wireless network technology throughout the campus",
+    "Installing Cat5e cable from MDF/IDF to desired location",
+    "Answer inbound calls regarding technical problems",
+    "Help customers with technical problems over the phone",
+    "Create tickets for a proprietary ticket system",
+    "Maintain Access Control System (electric door locks and badge accesses)",
+    "Create and maintain DNS entries for the campus",
+    "Monitor server, network, and computer events for the campus"
+   ]
+  }
+ ],
+ "certifications": [
+  [
+   "Apr 2025",
+   "(ISC)² Candidate"
+  ],
+  [
+   "Jan 2025",
+   "PCEP – Certified Entry-Level Python Programmer"
+  ],
+  [
+   "Dec 2024",
+   "Google Prompting Essentials"
+  ],
+  [
+   "Nov 2022",
+   "Cradlepoint Certified Network Expert - Theory"
+  ],
+  [
+   "Aug 2022",
+   "Cradlepoint Certified Network Professional"
+  ],
+  [
+   "May 2022",
+   "Google Cloud Certified - Cloud Architect Learning Path"
+  ],
+  [
+   "May 2022",
+   "Google Cloud Certified - Cloud Engineer Learning Path"
+  ],
+  [
+   "Mar 2015",
+   "Cisco Certified Design Associate"
+  ],
+  [
+   "Aug 2014",
+   "Cisco Certified Network Associate Voice"
+  ],
+  [
+   "Aug 2013",
+   "Cisco Certified Network Associate Routing and Switching"
+  ],
+  [
+   "Jan 2009",
+   "Associates in Applied Science, Networking Technology: Cisco — Glendale Community College, Glendale, Arizona"
+  ]
+ ],
+ "references": "References available upon request.",
+ "contact": {
+  "email": "seth.m.berg@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/sethberg"
+ }
+};
+
+/* ===== helpers ===== */
+const $ = id => document.getElementById(id);
+const term = $("term"), cmd = $("cmd");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const line = "─".repeat(innerWidth < 600 ? 24 : 42);
+const hdr = t => `<span class="hdr">${line}\n[ ${t} ]\n${line}</span>\n`;
+const link = u => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\/(www\.)?/,""))}</a>`;
+
+const SKILL_GROUPS = [
+  ["TECHNICAL", "tech", ["Network Infrastructure","SD-WAN, Wireless, Voice","Cloud Infrastructure","Security Best Practices","Disaster Recovery Planning","Incident Management"]],
+  ["LEADERSHIP & OPERATIONS", "lead", ["Operational Excellence","Strategic Planning","Change Management","Vendor & Carrier Management","Talent Development","Team Leadership"]],
+];
+const grouped = new Set(SKILL_GROUPS.flatMap(g => g[2]));
+const extraSkills = RESUME.skills.filter(x => !grouped.has(x));
+const sec = {
+  whoami: () => hdr(`${esc(RESUME.name.toUpperCase())}`) + `<span class="tag-b b-role">ROLE</span><span class="role">${esc(RESUME.title.toUpperCase())}</span> <span class="org">@ ${esc(RESUME.experience[0].org.toUpperCase())}</span>\n`,
+  summary: () => hdr("PROFESSIONAL SUMMARY") + esc(RESUME.summary) + "\n",
+  skills: () => hdr("RELATED SKILLS") + SKILL_GROUPS.map(([label, cls, list]) =>
+      `<span class="grp">// ${label}</span>\n` + list.filter(x => RESUME.skills.includes(x)).map(x => `<span class="chip ${cls}">${esc(x)}</span>`).join("")).join("\n") +
+      (extraSkills.length ? "\n" + extraSkills.map(x => `<span class="chip tech">${esc(x)}</span>`).join("") : "") + "\n",
+  experience: () => hdr("EXPERIENCE") + RESUME.experience.map(e =>
+    `<span class="job"><span class="tag-b b-role">ROLE</span><span class="role">${esc(e.role.toUpperCase())}</span>\n<span class="org">${esc(e.org.toUpperCase())}</span>  <span class="date">[${esc(e.dates.toUpperCase())}]</span>\n` +
+    e.bullets.map(b => `<span class="bl">›</span> ` + esc(b)).join("\n") + `</span>`).join("\n") + "\n",
+  certs: () => hdr("EDUCATION & CERTIFICATIONS") + `<span class="certs">` + RESUME.certifications.map(([d,c]) => {
+      const edu = /^Associates/i.test(c);
+      return `<span class="tag-b ${edu ? "b-edu" : "b-cert"}">${edu ? "EDU" : "CERT"}</span><span class="date">${esc(d)}</span>  <span class="cert">${esc(c)}</span>`; }).join("\n") + "</span>\n",
+};
+const legend = () => hdr("COLOUR KEY") + `<span class="hdr" style="text-shadow:none">■</span> GREEN  - section headings, skills, terminal prompt\n<span class="role">■</span> RED    - job titles / roles, live & alert indicators\n<span class="org">■</span> YELLOW - employers, dates, certifications\n`;
+const ready = () => hdr("SYSTEM READY") +
+  "THE TERMINAL IS NOW ACTIVE.\nYOU CAN INTERACT WITH THIS SYSTEM VIA COMMANDS.\nTO VIEW OPTIONS, TYPE '/help' AND PRESS ENTER.\n";
+const boot = () => `<span class="sys">&gt; INITIALIZING...</span>\n\n` +
+  sec.whoami() + "\n" + sec.summary() + "\n" + sec.skills() + "\n" + sec.experience() + "\n" + sec.certs() + "\n" + ready();
+
+const commands = {
+  "/help": { d: "List available commands", f: () => hdr("AVAILABLE COMMANDS") + Object.entries(commands).map(([k,v]) => `${k.padEnd(14)}- ${v.d}`).join("\n") + "\n\n" + legend() },
+  "/ref": { d: "View professional references", f: () => hdr("REFERENCES") + esc(RESUME.references) + "\n" },
+  "/contact": { d: "Get contact links", f: () => hdr("CONTACT INFO") +
+      `Phone: <span style="color:var(--link)">${esc(RESUME.phone)}</span>\nEmail: <a href="mailto:${esc(RESUME.contact.email)}">${esc(RESUME.contact.email)}</a>\nLinkedIn: ${link(RESUME.contact.linkedin)}\n` },
+  "/home": { d: "Return to main resume", f: null },
+  "/site": { d: "Go to the home page", f: null },
+  "/clear": { d: "Clear the terminal screen", f: null },
+  "/whoami": { d: "Name and title", f: sec.whoami },
+  "/summary": { d: "Professional summary", f: sec.summary },
+  "/skills": { d: "Related skills", f: sec.skills },
+  "/experience": { d: "Work history", f: sec.experience },
+  "/certs": { d: "Education & certifications", f: sec.certs },
+};
+
+/* ===== terminal ===== */
+let booting = true, hist = [], hi = 0;
+function write(html){ term.insertAdjacentHTML("beforeend", html); term.scrollTop = term.scrollHeight; }
+function typeOut(html, done){
+  if (reduce){ write(html); return done && done(); }
+  // type visible text while preserving tags
+  const tokens = html.match(/<[^>]+>|&[a-z#0-9]+;|[\s\S]/gi) || [];
+  let buf = "", i = 0;
+  const holder = document.createElement("span"); term.appendChild(holder);
+  (function step(){
+    if (!booting){ holder.innerHTML = html; term.scrollTop = term.scrollHeight; return done && done(); }
+    for (let n = 0; n < 10 && i < tokens.length; n++){ buf += tokens[i++]; while (i < tokens.length && tokens[i][0] === "<") buf += tokens[i++]; }
+    holder.innerHTML = buf; term.scrollTop = term.scrollHeight;
+    if (i < tokens.length) setTimeout(step, 8); else done && done();
+  })();
+}
+function run(raw){
+  const input = raw.toLowerCase().trim();
+  write(`\n<span class="echo">&gt; ${esc(raw)}</span>\n`);
+  if (!input) return;
+  hist.push(raw); hi = hist.length;
+  const key = input.startsWith("/") ? input : "/" + input; // accept with or without slash
+  if (key === "/clear"){ term.innerHTML = '<span class="sys">&gt; SYSTEM CLEARED. TYPE /HOME TO RESTORE.</span>\n'; }
+  else if (key === "/home"){ term.innerHTML = ""; write(boot()); }
+  else if (key === "/site"){ write(`<span class="sys">&gt; OPENING HOME PAGE...</span>\n`); location.href = "/"; }
+  else if (commands[key] && commands[key].f){ write(commands[key].f()); }
+  else write(`<span class="err">\nERROR: Unknown command '${esc(input)}'. Type /help for valid commands.</span>\n`);
+}
+cmd.addEventListener("keydown", e => {
+  if (e.key === "Enter"){ if (booting) skip(); run(cmd.value); cmd.value = ""; }
+  else if (e.key === "ArrowUp"){ if (hi > 0){ cmd.value = hist[--hi]; } e.preventDefault(); }
+  else if (e.key === "ArrowDown"){ hi = Math.min(hist.length, hi + 1); cmd.value = hist[hi] || ""; e.preventDefault(); }
+  else if (e.key === "Tab" && cmd.value){ const m = Object.keys(commands).find(k => k.startsWith(cmd.value.toLowerCase()) || k.slice(1).startsWith(cmd.value.toLowerCase())); if (m){ cmd.value = m; e.preventDefault(); } }
+});
+function skip(){ booting = false; }
+term.addEventListener("click", () => { skip(); cmd.focus(); });
+
+const chips = $("chips");
+["/help","/whoami","/skills","/experience","/certs","/ref","/contact","/clear","/home"].forEach(c => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = c;
+  b.addEventListener("click", () => { skip(); run(c); cmd.focus(); }); chips.appendChild(b);
+});
+
+/* ===== chat feed ===== */
+const feed = $("feed");
+const cur = RESUME.experience[0];
+const msgs = [
+  { title: "Current Role", icon: "CR", t: `${RESUME.name}. ${cur.role} @ ${cur.org}.` },
+  { title: "Summary", icon: "SU", t: RESUME.summary },
+  ...RESUME.experience.slice(0,3).map(e => ({ title: "Experience", icon: "EX", topic: "exp", t: `${e.role} @ ${e.org} (${e.dates}). ${e.bullets[0]}` })),
+  { title: "Skills", icon: "SK", topic: "skill", t: RESUME.skills.slice(0,6).join(" · ") },
+  { title: "Certifications", icon: "CE", topic: "cert", t: RESUME.certifications.slice(0,4).map(c => c[1]).join(" · ") },
+  { title: "Contact", icon: "CO", t: `Type /contact in the terminal to reach out.` }
+];
+function addMsg(m){
+  const el = document.createElement("div"); el.className = "msg" + (m.topic ? " t-" + m.topic : "");
+  el.innerHTML = `<div class="avatar" aria-hidden="true">${esc(m.icon)}</div><div class="bubble"><div class="who">${esc(m.title)}</div>${esc(m.t)}</div>`;
+  feed.appendChild(el); feed.scrollTop = feed.scrollHeight;
+}
+if (reduce){ msgs.forEach(addMsg); $("typing").style.display = "none"; }
+else { let k = 0; (function next(){ if (k < msgs.length){ addMsg(msgs[k++]); setTimeout(next, 1100); } else $("typing").style.display = "none"; })(); }
+
+/* ===== dossier ===== */
+$("dossier").innerHTML = [
+  ["Name", esc(RESUME.name)],
+  ["Class", esc(RESUME.title), "role"],
+  ["Current", `<span class="org">${esc(cur.org)} (${esc(cur.dates.split(" - ")[0])} →)</span>`],
+  ["Phone", `<span style="color:var(--link)">${esc(RESUME.phone)}</span>`],
+  ["Email", `<a href="mailto:${esc(RESUME.contact.email)}">${esc(RESUME.contact.email)}</a>`],
+  ["LinkedIn", link(RESUME.contact.linkedin)]
+].map(([k,v,c]) => `<dt>${k}</dt><dd${c ? ` class="${c}"` : ""}>${v}</dd>`).join("");
+document.querySelectorAll("#dossier a").forEach(a => a.style.color = "var(--link)");
+
+/* ===== clock ===== */
+const clock = $("clock"); const tick = () => clock.textContent = new Date().toLocaleTimeString([], {hour12:false}); tick(); setInterval(tick, 1000);
+
+/* ===== boot ===== */
+typeOut(boot(), () => { booting = false; });
+cmd.focus();
+</script>
+</body>
+</html>

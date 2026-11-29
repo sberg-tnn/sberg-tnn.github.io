@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble _site
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git*' --exclude='.github/' --exclude='docs/' \
+            --exclude='README.md' --exclude='_site/' ./ _site/
+          find _site -type f | sort
+
+      - name: Content and safety checks
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          root = pathlib.Path("_site")
+          if not (root / "index.html").exists():
+              print("No index.html yet (bootstrap commit); skipping content checks.")
+              sys.exit(0)
+          errors = []
+          for req in ["index.html", "resume/index.html", "404.html", "CNAME", "images/favicon.svg"]:
+              if not (root / req).exists():
+                  errors.append(f"missing required file: {req}")
+          cname = (root / "CNAME").read_text().strip() if (root / "CNAME").exists() else ""
+          if cname != "seth-berg.top-notchnetwork.com":
+              errors.append(f"CNAME must be seth-berg.top-notchnetwork.com, got {cname!r}")
+          phone = re.compile(r"(?<![\d.])\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}(?!\d)")
+          for f in root.rglob("*"):
+              if f.suffix.lower() not in {".html", ".js", ".css", ".md", ".txt", ".json", ".svg"}:
+                  continue
+              text = f.read_text(errors="ignore")
+              rel = f.relative_to(root)
+              if "tel:" in text.lower():
+                  errors.append(f"{rel}: contains a tel: link")
+              m = phone.search(text)
+              if m:
+                  errors.append(f"{rel}: looks like a phone number: {m.group(0)}")
+              if re.search(r"phoenix", text, re.I):
+                  errors.append(f"{rel}: copy must be location-neutral (found 'Phoenix')")
+              if f.suffix == ".html":
+                  low = text.lower()
+                  if "<!doctype html>" not in low[:200]:
+                      errors.append(f"{rel}: missing <!doctype html>")
+                  for tag in ("<html", "<head", "<title", "<body", "</html>"):
+                      if tag not in low:
+                          errors.append(f"{rel}: missing {tag}")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("Content and safety checks passed.")
+          PY
+
+      - name: Check links (offline, internal only)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --offline --no-progress --include-fragments
+            --root-dir ${{ github.workspace }}/_site
+            '_site/**/*.html'
+          fail: true
+          failIfEmpty: false

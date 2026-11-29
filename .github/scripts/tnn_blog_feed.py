@@ -2,11 +2,11 @@
 """Fill the Insights section with the newest Top-Notch Network blog posts.
 
 Read-only: it fetches the public RSS feed at https://top-notchnetwork.com/blog/rss.xml.
-It never writes to the TNN site or repo. Card images are this site's own generic IT stock
-photos (images/it-*.jpg, credited in images/CREDITS.md), not TNN's cover art, so the cards
-match the professional page. Each post gets a photo deterministically: by topic keywords in
-its title, tags and summary, then by a hash of its slug, never repeating a photo among the
-cards shown.
+It never writes to the TNN site or repo. Card images are generic IT stock photos from
+images/blog-pool/ (credited in images/CREDITS.md), not TNN's cover art, so the cards match
+the professional page. Each post gets a stable photo: its strongest topic (keywords in title,
+tags, summary) picks a pool, a hash of its slug picks the photo, and it steps to the next photo
+if that would repeat either of the two previous posts by date (see assign_photos).
 
 Usage:
   python3 .github/scripts/tnn_blog_feed.py <html file>
@@ -39,65 +39,86 @@ def get(url, limit=5_000_000):
         return r.read(limit)
 
 
-# Generic photos in images/ (see images/CREDITS.md): file -> (width, height, alt text).
+# Blog-card photo pool in images/blog-pool/ (credited in images/CREDITS.md). None of these
+# are used elsewhere on the page. name -> (width, height, alt text).
 PHOTOS = {
-    "it-security.jpg": (1600, 1067, "Close view of a cybersecurity operations interface."),
-    "it-code.jpg": (1600, 1067, "Colorful source code on a display."),
-    "it-operations.jpg": (1600, 1067, "A monitor displaying systems and security-operations data."),
-    "it-datacenter.jpg": (1600, 898, "Aisle of illuminated server racks in a data center."),
-    "it-servers.jpg": (1600, 1067, "A corridor of server racks in a modern data center."),
-    "it-network.jpg": (1600, 1065, "Network cables seated in a server rack."),
-    "it-earth.jpg": (1600, 1065, "Earth at night, evoking global infrastructure and connected systems."),
-    "it-collaboration.jpg": (1600, 1068, "A professional team meeting in a conference room."),
-    "it-hands.jpg": (1600, 1067, "Hands at a laptop keyboard."),
-    "it-workstation.jpg": (1600, 1067, "A dual-monitor workstation in a professional office."),
+    "sec-laptop-lock": (1200, 676, "A laptop showing a security lock icon on a meeting table."),
+    "sec-interface-green": (1200, 800, "A screen showing cybersecurity and data-protection interfaces in green tones."),
+    "sec-analyst-screens": (1200, 800, "A security analyst typing at a keyboard in front of several data screens."),
+    "sec-analyst-dark": (1200, 800, "An analyst reviewing data on multiple monitors in a dark room."),
+    "ops-server-room-tech": (1200, 801, "An IT professional working at a terminal in a server room."),
+    "dc-rack-blue": (1200, 798, "A blue-lit server rack in a data center."),
+    "dc-server-unit": (1200, 798, "A modern server unit in a blue-lit data center."),
+    "dc-rack-closeup": (1200, 798, "Close view of a server rack with blue lighting."),
+    "net-fiber-yellow": (1200, 900, "Yellow fiber-optic cables connected to network equipment."),
+    "net-switch-ethernet": (1200, 798, "Ethernet cables plugged into a network switch."),
+    "net-switch-blue": (1200, 798, "Blue ethernet cables connected to a network switch."),
+    "net-fiber-ports": (1200, 800, "Fiber-optic cables and ports in a server room."),
+    "net-switch-panel": (1200, 742, "Ethernet cables connected to a switch panel in a data center."),
+    "lead-office-meeting": (1200, 800, "A team meeting with laptops in a modern office."),
+    "lead-team-topview": (1200, 801, "A team discussing strategy with laptops and tablets, seen from above."),
+    "lead-team-analytics": (1200, 800, "Colleagues reviewing analytics on a laptop together."),
+    "lead-presentation": (1200, 798, "A team presentation in a modern office."),
+    "lead-whiteboard": (1200, 800, "A business leader explaining strategy at a whiteboard."),
+    "lead-strategy": (1200, 800, "A senior leader discussing a project with colleagues."),
+    "ai-chip-macro": (1200, 800, "Macro view of microchip components on a circuit board."),
+    "ai-circuit-board": (1200, 900, "A chip on a circuit board inside a computer."),
+    "ai-circuit-macro": (1200, 675, "Macro view of an electronic circuit board."),
+    "dev-code-dark": (1200, 800, "A programmer writing code in a dark room."),
+    "dev-laptop-code": (1200, 795, "A developer's hand on a laptop showing code."),
 }
 
-# Topic -> (keyword regex, photos in preference order). Listed order breaks ties.
+# Topic -> (keyword regex, photo pool). Pools overlap and each has 4+ photos.
+# Listed order breaks score ties.
 TOPICS = [
     ("security", r"secur\w*|phish\w*|hack\w*|flaws?|exploit\w*|vulnerab\w*|breach\w*|malware|ransom\w*|threat\w*",
-     ["it-security.jpg", "it-operations.jpg"]),
-    ("ai", r"ai|a\.i\.|artificial intelligence|agents?|agentic|mcp|copilot|llms?|automation",
-     ["it-code.jpg", "it-workstation.jpg"]),
+     ["sec-laptop-lock", "sec-interface-green", "sec-analyst-screens", "sec-analyst-dark", "ops-server-room-tech", "dev-code-dark"]),
+    ("ai", r"ai|artificial intelligence|agents?|agentic|mcp|copilot|llms?|automation",
+     ["ai-chip-macro", "ai-circuit-board", "ai-circuit-macro", "dev-code-dark", "dev-laptop-code", "sec-interface-green"]),
     ("patching", r"patch\w*|updates?|itsm|operations|maintenance",
-     ["it-operations.jpg", "it-workstation.jpg"]),
+     ["ops-server-room-tech", "dev-laptop-code", "sec-analyst-screens", "dc-rack-blue", "net-switch-blue"]),
     ("cloud", r"cloud|outages?|microsoft 365|m365|outlook|exchange|backups?|saas|data ?cent(?:er|re)s?|servers?",
-     ["it-datacenter.jpg", "it-servers.jpg"]),
+     ["dc-rack-blue", "dc-server-unit", "dc-rack-closeup", "ops-server-room-tech", "net-fiber-yellow"]),
     ("network", r"network\w*|global|infrastructure|internet|connectivity|utilities",
-     ["it-network.jpg", "it-earth.jpg"]),
+     ["net-switch-ethernet", "net-switch-blue", "net-fiber-ports", "net-switch-panel", "net-fiber-yellow"]),
     ("leadership", r"leader\w*|leadership|governance|teams?|trends?|strategy|culture|stewardship",
-     ["it-collaboration.jpg", "it-hands.jpg"]),
+     ["lead-office-meeting", "lead-team-topview", "lead-team-analytics", "lead-presentation", "lead-whiteboard", "lead-strategy"]),
 ]
+AVOID_PREVIOUS = 2  # a post's photo differs from the 2 posts before it, so any 3 in a row are distinct
 
 
-def pick_photo(post, used):
-    """Deterministic photo for a post, skipping photos already used on the page."""
+def topic_pool(post):
+    """Photo pool for the post's strongest topic (title x3, tags x2, summary x1)."""
     def hits(pattern, text):
         return len(re.findall(r"\b(?:%s)\b" % pattern, text, re.I))
     tags = " ".join(post["tags"])
-    ranked = []
+    best = None
     for i, (name, pat, photos) in enumerate(TOPICS):
         score = 3 * hits(pat, post["title"]) + 2 * hits(pat, tags) + hits(pat, post["summary"])
-        if score:
-            ranked.append((-score, i, photos))
-    ranked.sort()
-    candidates = []
-    # First choice of every matching topic (best topic first), then their second choices.
-    for depth in range(2):
-        candidates += [photos[depth] for _, _, photos in ranked if depth < len(photos)]
-    # Then every photo in an order fixed by the post's slug.
-    candidates += sorted(PHOTOS, key=lambda f: hashlib.sha256((post["slug"] + f).encode()).hexdigest())
-    for f in candidates:
-        if f not in used:
-            used.add(f)
-            return f
-    return candidates[0]
+        if score and (best is None or score > best[0]):
+            best = (score, name, photos)
+    return (best[1], best[2]) if best else ("general", sorted(PHOTOS))
+
+
+def assign_photos(posts):
+    """Give every post a stable photo. Posts are walked oldest to newest; each starts at a
+    position fixed by a hash of its slug within its topic pool and steps forward only if that
+    photo matches one of the previous AVOID_PREVIOUS posts. So a post's photo depends only on
+    itself and older posts, and publishing a new post never changes an existing post's photo."""
+    recent = []
+    for p in sorted(posts, key=lambda x: (x["dt"], x["slug"])):
+        topic, pool = topic_pool(p)
+        start = int(hashlib.sha256(p["slug"].encode()).hexdigest(), 16) % len(pool)
+        order = pool[start:] + pool[:start] + [f for f in sorted(PHOTOS) if f not in pool]
+        p["photo"] = next(f for f in order if f not in recent[-AVOID_PREVIOUS:])
+        p["topic"] = topic
+        recent.append(p["photo"])
 
 
 def card(post, photo):
     e = lambda s: html.escape(s or "", quote=True)
     w, h, alt = PHOTOS[photo]
-    media = (f'<div class="media"><img src="images/{photo}" width="{w}" height="{h}" '
+    media = (f'<div class="media"><img src="images/blog-pool/{photo}.jpg" width="{w}" height="{h}" '
              f'loading="lazy" alt="{e(alt)}"></div>')
     chip = f'<span class="chip">{e(post["tags"][0])}</span>' if post["tags"] else ""
     return f"""          <article class="post-card">
@@ -134,6 +155,7 @@ def main(html_path):
                 "tags": [c.text.strip() for c in it.findall("category") if c.text and c.text.strip()],
                 "slug": re.sub(r"[^a-z0-9-]", "", link.rstrip("/").rsplit("/", 1)[-1].lower()) or "post",
             })
+        assign_photos(items)  # uses the whole feed so photos stay stable
         items.sort(key=lambda p: p["dt"], reverse=True)
         items = items[:COUNT]
         if not items:
@@ -142,11 +164,10 @@ def main(html_path):
         print(f"TNN feed unavailable ({e}); keeping the committed cards.")
         return 0
 
-    cards, used = [], set()
+    cards = []
     for p in items:
-        photo = pick_photo(p, used)
-        print(f"- {p['iso']} {p['title']} -> {p['link']} [images/{photo}]")
-        cards.append(card(p, photo))
+        print(f"- {p['iso']} {p['title']} -> {p['link']} [{p['topic']}: images/blog-pool/{p['photo']}.jpg]")
+        cards.append(card(p, p["photo"]))
 
     text = html_path.read_text()
     s, t = text.find(START), text.find(END)

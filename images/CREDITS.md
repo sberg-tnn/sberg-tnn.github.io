@@ -35,3 +35,34 @@ See `../README.md` for recommended sizes and framing.
 9. **it-collaboration.jpg** — Team in a conference room. Photo by **Christina Morillo** / #WOCINTECH on [Pexels](https://www.pexels.com/photo/1181396/). Source: [images.pexels.com/photos/1181396](https://images.pexels.com/photos/1181396/pexels-photo-1181396.jpeg). Pexels License.
 
 10. **it-hands.jpg** — Hands at a laptop keyboard. Photo by **cottonbro studio** on [Pexels](https://www.pexels.com/photo/5474295/). Source: [images.pexels.com/photos/5474295](https://images.pexels.com/photos/5474295/pexels-photo-5474295.jpeg). Pexels License.
+
+## Insights blog-card photo pool (`blog-pool/`)
+
+Used only on the Insights cards (TNN blog feed), so the cards look distinct from the rest of the page; none of these appear elsewhere on the site. All from Pexels under the Pexels License (free for personal and commercial use; attribution appreciated). Resized to 1200 px wide and compressed (all under 200 KB). Which card gets which photo is decided by `.github/scripts/tnn_blog_feed.py`.
+
+| File | Subject | Photographer | Source |
+| --- | --- | --- | --- |
+| `sec-laptop-lock.jpg` | A laptop showing a security lock icon on a meeting table. | **Dan Nelson** | [pexels.com/photo/4973899](https://www.pexels.com/photo/4973899/) |
+| `sec-interface-green.jpg` | A screen showing cybersecurity and data-protection interfaces in green tones. | **Tima Miroshnichenko** | [pexels.com/photo/5380618](https://www.pexels.com/photo/5380618/) |
+| `sec-analyst-screens.jpg` | A security analyst typing at a keyboard in front of several data screens. | **Tima Miroshnichenko** | [pexels.com/photo/5380594](https://www.pexels.com/photo/5380594/) |
+| `sec-analyst-dark.jpg` | An analyst reviewing data on multiple monitors in a dark room. | **Tima Miroshnichenko** | [pexels.com/photo/5380595](https://www.pexels.com/photo/5380595/) |
+| `ops-server-room-tech.jpg` | An IT professional working at a terminal in a server room. | **panumas nikhomkhai** | [pexels.com/photo/37605911](https://www.pexels.com/photo/37605911/) |
+| `dc-rack-blue.jpg` | A blue-lit server rack in a data center. | **panumas nikhomkhai** | [pexels.com/photo/17489150](https://www.pexels.com/photo/17489150/) |
+| `dc-server-unit.jpg` | A modern server unit in a blue-lit data center. | **panumas nikhomkhai** | [pexels.com/photo/17489163](https://www.pexels.com/photo/17489163/) |
+| `dc-rack-closeup.jpg` | Close view of a server rack with blue lighting. | **panumas nikhomkhai** | [pexels.com/photo/37730211](https://www.pexels.com/photo/37730211/) |
+| `net-fiber-yellow.jpg` | Yellow fiber-optic cables connected to network equipment. | **panumas nikhomkhai** | [pexels.com/photo/37564550](https://www.pexels.com/photo/37564550/) |
+| `net-switch-ethernet.jpg` | Ethernet cables plugged into a network switch. | **Brett Sayles** | [pexels.com/photo/2881224](https://www.pexels.com/photo/2881224/) |
+| `net-switch-blue.jpg` | Blue ethernet cables connected to a network switch. | **Brett Sayles** | [pexels.com/photo/2881232](https://www.pexels.com/photo/2881232/) |
+| `net-fiber-ports.jpg` | Fiber-optic cables and ports in a server room. | **Brett Sayles** | [pexels.com/photo/1624895](https://www.pexels.com/photo/1624895/) |
+| `net-switch-panel.jpg` | Ethernet cables connected to a switch panel in a data center. | **Sergei Starostin** | [pexels.com/photo/6466143](https://www.pexels.com/photo/6466143/) |
+| `lead-office-meeting.jpg` | A team meeting with laptops in a modern office. | **Matheus Bertelli** | [pexels.com/photo/29267510](https://www.pexels.com/photo/29267510/) |
+| `lead-team-topview.jpg` | A team discussing strategy with laptops and tablets, seen from above. | **fauxels** | [pexels.com/photo/3182773](https://www.pexels.com/photo/3182773/) |
+| `lead-team-analytics.jpg` | Colleagues reviewing analytics on a laptop together. | **fauxels** | [pexels.com/photo/3183126](https://www.pexels.com/photo/3183126/) |
+| `lead-presentation.jpg` | A team presentation in a modern office. | **Luis Sevilla** | [pexels.com/photo/34221175](https://www.pexels.com/photo/34221175/) |
+| `lead-whiteboard.jpg` | A business leader explaining strategy at a whiteboard. | **RDNE Stock project** | [pexels.com/photo/8123796](https://www.pexels.com/photo/8123796/) |
+| `lead-strategy.jpg` | A senior leader discussing a project with colleagues. | **Andrea Piacquadio** | [pexels.com/photo/3860652](https://www.pexels.com/photo/3860652/) |
+| `ai-chip-macro.jpg` | Macro view of microchip components on a circuit board. | **Tima Miroshnichenko** | [pexels.com/photo/6755086](https://www.pexels.com/photo/6755086/) |
+| `ai-circuit-board.jpg` | A chip on a circuit board inside a computer. | **David Yu** | [pexels.com/photo/10084203](https://www.pexels.com/photo/10084203/) |
+| `ai-circuit-macro.jpg` | Macro view of an electronic circuit board. | **Ivan Chumak** | [pexels.com/photo/40342987](https://www.pexels.com/photo/40342987/) |
+| `dev-code-dark.jpg` | A programmer writing code in a dark room. | **Alberlan Barros** | [pexels.com/photo/16018144](https://www.pexels.com/photo/16018144/) |
+| `dev-laptop-code.jpg` | A developer's hand on a laptop showing code. | **Lukas Blazek** | [pexels.com/photo/574080](https://www.pexels.com/photo/574080/) |

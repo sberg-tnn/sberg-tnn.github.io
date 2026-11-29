@@ -348,15 +348,9 @@
     .img-card {
       background: var(--white); border: 1px solid var(--line);
       overflow: hidden; display: flex; flex-direction: column;
-      transition: transform .25s ease, box-shadow .25s ease;
-    }
-    .img-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
-    @media (prefers-reduced-motion: reduce) {
-      .img-card:hover { transform: none; }
     }
     .img-card .media { position: relative; aspect-ratio: 16/10; overflow: hidden; background: var(--navy-deep); }
-    .img-card .media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-    .img-card:hover .media img { transform: scale(1.04); }
+    .img-card .media img { width: 100%; height: 100%; object-fit: cover; }
     .img-card .body { padding: 1.2rem 1.2rem 1.35rem; flex: 1; display: flex; flex-direction: column; }
     .img-card h3 {
       font-family: var(--font-serif); font-size: 1.26rem; font-weight: 550;
@@ -648,42 +642,42 @@
           <p>Drawn from roles across enterprise networking, cloud infrastructure, security, and team leadership. Full skill list on the <a href="/resume/">resume</a>.</p>
         </div>
         <div class="cards-6">
-          <article class="img-card reveal">
+          <article class="img-card">
             <div class="media"><img src="images/it-network.jpg" width="1600" height="1065" alt="Network cables seated in a server rack."></div>
             <div class="body">
               <h3>Enterprise network infrastructure</h3>
               <p>Architectural design and governance for LAN, WAN, SD-WAN, wireless, and voice—supporting 3,700+ sites and public-safety agencies in 8 countries and territories, across enterprise retail (1,680+ sites, 7 distribution centers, 6 satellite HQ offices), a college campus, government agencies on Azure cloud, and small and mid-size client networks.</p>
             </div>
           </article>
-          <article class="img-card reveal">
+          <article class="img-card">
             <div class="media"><img src="images/it-security.jpg" width="1600" height="1067" alt="Close view of a cybersecurity operations interface."></div>
             <div class="body">
               <h3>Cloud infrastructure &amp; security</h3>
               <p>Cloud infrastructure as code, Azure application gateway and cloud networking, CI/CD, and CNAPP research to strengthen the security posture of cloud workloads—from mission-critical public-safety software for government agencies to client environments.</p>
             </div>
           </article>
-          <article class="img-card reveal">
+          <article class="img-card">
             <div class="media"><img src="images/it-collaboration.jpg" width="1600" height="1068" alt="A professional team meeting in a conference room."></div>
             <div class="body">
               <h3>Team leadership &amp; talent development</h3>
               <p>Recruiting, coaching, and mentoring engineers; planning and appraising job results; and keeping teams trained and motivated across day-to-day operations and complex projects.</p>
             </div>
           </article>
-          <article class="img-card reveal">
+          <article class="img-card">
             <div class="media"><img src="images/it-workstation.jpg" width="1600" height="1067" alt="A dual-monitor workstation in a professional office."></div>
             <div class="body">
               <h3>Strategic planning &amp; executive alignment</h3>
               <p>Translating technical roadmaps and performance statistics for executive leadership, and taking strategic initiatives from concept through deployment and ongoing support.</p>
             </div>
           </article>
-          <article class="img-card reveal">
+          <article class="img-card">
             <div class="media"><img src="images/it-servers.jpg" width="1600" height="1067" alt="A corridor of server racks in a modern data center."></div>
             <div class="body">
               <h3>Vendor &amp; carrier management</h3>
               <p>Strategic partnerships with technology vendors and carriers to keep systems compatible, secure, and continuously delivering critical services.</p>
             </div>
           </article>
-          <article class="img-card reveal">
+          <article class="img-card">
             <div class="media"><img src="images/it-operations.jpg" width="1600" height="1067" alt="A monitor displaying systems and security-operations data."></div>
             <div class="body">
               <h3>Operational excellence</h3>
@@ -739,7 +733,7 @@
           <p>Three stories drawn from the resume—scope and responsibilities as they were written, ready to expand when more outcomes can be published.</p>
         </div>
         <div class="cards-3">
-          <article class="img-card reveal">
+          <article class="img-card">
             <div class="media"><img src="images/it-datacenter.jpg" width="1600" height="898" alt="Aisle of illuminated server racks in a data center."></div>
             <div class="body">
               <p class="case-meta">PetSmart · Network architecture &amp; governance</p>
@@ -747,7 +741,7 @@
               <p>More than 1,680 remote sites, 7 distribution centers, and 6 satellite offices sat inside an architectural scope I governed—designing for organizational objectives and reporting progress, roadmaps, and performance to executive leadership.</p>
             </div>
           </article>
-          <article class="img-card reveal">
+          <article class="img-card">
             <div class="media"><img src="images/it-security.jpg" width="1600" height="1067" alt="Cybersecurity interface used to represent cloud security work."></div>
             <div class="body">
               <p class="case-meta">Versaterm · Cloud infrastructure &amp; CNAPP</p>
@@ -755,7 +749,7 @@
               <p>At Versaterm I manage cloud infrastructure as code, Azure networking, and CI/CD for mission-critical public-safety software, lead deployments and UAT with engineering teams, and conduct CNAPP research to strengthen cloud security posture.</p>
             </div>
           </article>
-          <article class="img-card reveal">
+          <article class="img-card">
             <div class="media"><img src="images/it-collaboration.jpg" width="1600" height="1068" alt="Colleagues collaborating around a conference table."></div>
             <div class="body">
               <p class="case-meta">Leadership · Coaching &amp; talent development</p>
@@ -843,7 +837,7 @@
           <p>A future home for short essays on infrastructure, security, and leading technical teams. The titles below are examples only—not published pieces.</p>
         </div>
         <div class="cards-3">
-          <article class="img-card reveal">
+          <article class="img-card">
             <div class="media"><img src="images/it-servers.jpg" width="1600" height="1067" alt="Data-center corridor used as a stand-in image for a future essay."></div>
             <div class="body">
               <span class="chip">Example title</span>
@@ -851,7 +845,7 @@
               <p>What architectural standards, vendor strategy, and executive reporting look like when the network spans more than a thousand sites.</p>
             </div>
           </article>
-          <article class="img-card reveal">
+          <article class="img-card">
             <div class="media"><img src="images/it-code.jpg" width="1600" height="1067" alt="Colorful source code on a display, used as a stand-in image for a future essay."></div>
             <div class="body">
               <span class="chip">Example title</span>
@@ -859,7 +853,7 @@
               <p>A practical look at strengthening cloud security posture when the software itself is mission-critical.</p>
             </div>
           </article>
-          <article class="img-card reveal">
+          <article class="img-card">
             <div class="media"><img src="images/it-hands.jpg" width="1600" height="1067" alt="Hands at a laptop keyboard, used as a stand-in image for a future essay."></div>
             <div class="body">
               <span class="chip">Example title</span>

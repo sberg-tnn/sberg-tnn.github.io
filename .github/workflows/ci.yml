@@ -59,10 +59,10 @@ jobs:
               m = phone.search(text)
               if m:
                   errors.append(f"{rel}: looks like a phone number: {m.group(0)}")
-              # Location-neutral copy: block "Phoenix" except the employer name "Phoenix College".
               # Company name is "Top-Notch Network" with no LLC suffix.
               if f.suffix == ".html" and re.search(r"top-notch network,?\s*l\.?l\.?c\b", text, re.I):
                   errors.append(f"{rel}: use 'Top-Notch Network' without 'LLC'")
+              # Location-neutral copy: block "Phoenix" except the employer name "Phoenix College".
               if re.search(r"phoenix(?! college\b)", text, re.I):
                   errors.append(f"{rel}: copy must be location-neutral (found 'Phoenix'; only 'Phoenix College' is allowed)")
               if f.suffix == ".html":

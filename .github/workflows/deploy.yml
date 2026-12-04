@@ -5,9 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
   # Daily rebuild from main so new Top-Notch Network blog posts show up in Insights
-  # without a commit. 13:17 UTC = 6:17 AM MST (Arizona, no DST).
+  # without a commit. 15:30 UTC = 8:30 AM MST (Arizona, no DST).
   schedule:
-    - cron: "17 13 * * *"
+    - cron: "30 15 * * *"
 
 permissions:
   contents: read

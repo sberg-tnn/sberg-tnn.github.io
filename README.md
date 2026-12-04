@@ -26,7 +26,7 @@ python3 -m http.server 8080
 
 The Insights cards on the home page come from the Top-Notch Network blog feed
 (`https://top-notchnetwork.com/blog/rss.xml`). `.github/scripts/tnn_blog_feed.py` runs in
-CI and in every deploy (push to `main`, manual run, and a daily 6:17 AM MST schedule), shows the
+CI and in every deploy (push to `main`, manual run, and a daily 8:30 AM MST schedule), shows the
 newest 3 posts. Card photos come from a 24-photo pool in `images/blog-pool/` (credited in
 `images/CREDITS.md`, not used anywhere else on the page), not TNN's cover art. Each post's
 strongest topic (security, AI, patching, cloud, network, leadership) picks a pool of 5 or 6
